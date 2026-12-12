@@ -1,5 +1,5 @@
 /*==================================================
-    TIENDA ONLINE — style.css
+    JASYAM HN — style.css
     Estilos base del sitio: reset, navbar, tarjetas de
     producto, hero y todas las secciones de index.html.
     (Los componentes reutilizables de páginas internas
@@ -182,6 +182,8 @@ quedar a la par, como en Zara/Nike. */
 
 .hero{
     margin-top:var(--navbar-height);
+    /* section{padding:90px 0} no debe aplicar aquí: dejaba un hueco blanco entre el navbar y el slider. */
+    padding:0;
 }
 
 .hero .swiper{
