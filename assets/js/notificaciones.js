@@ -1,5 +1,5 @@
 // ======================================================
-// JASYAM HN - NOTIFICACIONES COMPARTIDAS
+// TIENDA ONLINE - NOTIFICACIONES COMPARTIDAS
 // ======================================================
 // Reemplaza los alert()/confirm() nativos del navegador (los cuadros
 // grises genéricos) por avisos y confirmaciones con el estilo del

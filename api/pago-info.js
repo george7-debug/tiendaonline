@@ -36,6 +36,8 @@ async function obtenerTasaCambioUSD() {
 
 }
 
+const { leerConfiguracion } = require("../lib/configuracion");
+
 module.exports = async function handler(req, res) {
 
     if (req.method !== "GET") {
@@ -50,14 +52,19 @@ module.exports = async function handler(req, res) {
     // de entorno PAGO_TASA_CAMBIO_USD como respaldo.
     const tasaCambioUSD = await obtenerTasaCambioUSD();
 
+    // Los datos de pago se editan desde la pestaña "Configuración" del
+    // panel (tabla configuracion). Si algo no está ahí, se usa la
+    // variable de entorno PAGO_* correspondiente como respaldo.
+    const cfg = await leerConfiguracion();
+
     return res.status(200).json({
         banco: {
-            nombre: process.env.PAGO_BANCO_NOMBRE || "",
-            tipoCuenta: process.env.PAGO_BANCO_TIPO_CUENTA || "",
-            numero: process.env.PAGO_BANCO_NUMERO || "",
-            titular: process.env.PAGO_BANCO_TITULAR || "",
+            nombre: cfg.banco_nombre || process.env.PAGO_BANCO_NOMBRE || "",
+            tipoCuenta: cfg.banco_tipo_cuenta || process.env.PAGO_BANCO_TIPO_CUENTA || "",
+            numero: cfg.banco_numero || process.env.PAGO_BANCO_NUMERO || "",
+            titular: cfg.banco_titular || process.env.PAGO_BANCO_TITULAR || "",
         },
-        paypalUsuario: process.env.PAGO_PAYPAL_USUARIO || "",
+        paypalUsuario: cfg.paypal_usuario || process.env.PAGO_PAYPAL_USUARIO || "",
         tasaCambioUSD,
     });
 

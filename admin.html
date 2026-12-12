@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex, nofollow">
-    <title>Panel admin | Jasyam HN</title>
+    <title>Panel admin | Tienda Online</title>
 
     <link rel="icon" href="assets/img/logos/shopping-bag.png">
 
@@ -33,15 +33,15 @@
         <!-- Solo se ve al imprimir (@media print) o al descargar PDF -- en
         pantalla normal el logo/nombre ya está en la barra superior. -->
         <div class="encabezado-impresion">
-            <img src="assets/img/logos/shopping-bag.png?v=2" width="30" height="30" alt="">
-            <strong>Jasyam HN</strong>
+            <img data-cfg-src="logo_url" src="assets/img/logos/shopping-bag.png?v=2" width="30" height="30" alt="">
+            <strong><span data-cfg="nombre">Tienda Online</span></strong>
         </div>
 
         <!-- BARRA SUPERIOR -->
         <nav class="admin-topbar">
             <div class="d-flex align-items-center gap-2">
-                <img src="assets/img/logos/shopping-bag.png" width="32" height="32" alt="">
-                <strong>Jasyam HN</strong>
+                <img data-cfg-src="logo_url" src="assets/img/logos/shopping-bag.png" width="32" height="32" alt="">
+                <strong><span data-cfg="nombre">Tienda Online</span></strong>
                 <span class="text-muted">/ Panel admin</span>
             </div>
             <div class="d-flex align-items-center gap-3">
@@ -267,5 +267,6 @@
     <script src="assets/js/notificaciones.js"></script>
     <script src="assets/js/admin.js"></script>
 
+    <script src="assets/js/configuracion.js"></script>
 </body>
 </html>

@@ -1,5 +1,5 @@
 //============================================
-// JASYAM HN - DETALLE DE PRODUCTO
+// TIENDA ONLINE - DETALLE DE PRODUCTO
 //============================================
 
 const parametros = new URLSearchParams(window.location.search);

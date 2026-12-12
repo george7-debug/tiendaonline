@@ -1,8 +1,8 @@
 {
-  "name": "jasyamhn-store",
+  "name": "tienda-online",
   "version": "2.0.0",
   "private": true,
-  "description": "Jasyam HN — sitio estatico + panel admin (Vercel Functions + Postgres + Blob)",
+  "description": "Tienda Online — sitio estatico + panel admin (Vercel Functions + Postgres + Blob)",
   "scripts": {
     "migrar-productos": "node scripts/migrar-productos.js"
   },

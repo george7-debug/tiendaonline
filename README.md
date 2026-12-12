@@ -1,4 +1,4 @@
-# Jasyam HN
+# Tienda Online
 
 Tienda en línea de ropa y accesorios para hombres y mujeres, pensada para
 pequeños negocios de moda en Honduras que gestionan sus pedidos por
@@ -57,7 +57,7 @@ que tengas que actualizar nada).
 ## 📁 Estructura del proyecto
 
 ```
-Jasyam-HN/
+Tienda-Online/
 ├── index.html, catalogo.html, producto.html, favorito.html,
 │   carrito.html, contacto.html, nosotros.html, politicas.html, 404.html
 │                              Páginas públicas de la tienda
@@ -195,8 +195,18 @@ avisos de éxito/error.
 
 ## 📌 Número de WhatsApp
 
-El número de la tienda es `+504 8746-2985`. Si en el futuro cambia,
-actualízalo en:
-- Las 9 páginas públicas (botón flotante de WhatsApp y topbar de contacto)
-- `assets/js/carrito.js` (constante `NUMERO_WHATSAPP_TIENDA`)
-- `assets/js/whatsapp.js` (formulario de contacto)
+Ya no está escrito en el código: se configura en el panel superusuario (pestaña **Configuración**).
+Mientras no haya uno configurado, los íconos de WhatsApp y el teléfono se ocultan y el carrito avisa
+que todavía no se puede enviar el pedido.
+
+---
+
+## Configuración de la tienda (panel superusuario)
+
+La pestaña **Configuración** del panel superusuario guarda en la base de datos (tabla `configuracion`):
+nombre de la tienda, logo (sube a Blob), WhatsApp, correo, Facebook/Instagram/TikTok y datos de pago
+(banco y PayPal). Las páginas leen esos valores con `assets/js/configuracion.js` (atributos `data-cfg`,
+`data-cfg-href`, `data-cfg-src`), y `/api/pago-info` los usa antes que las variables `PAGO_*`
+(que quedan solo como respaldo). Endpoint: `api/configuracion.js` (GET público, PUT solo superusuario).
+
+Nota: el proyecto usa ahora las 12 funciones serverless que permite el plan Hobby de Vercel.

@@ -1,5 +1,5 @@
 // ======================================================
-// JASYAM HN - PANEL ADMIN
+// TIENDA ONLINE - PANEL ADMIN
 // ======================================================
 // Todo el estado del formulario de colores (fotos, tallas)
 // vive en memoria en "coloresEstado" mientras se edita, y

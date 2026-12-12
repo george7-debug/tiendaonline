@@ -1,5 +1,5 @@
 // ======================================================
-// JASYAM HN - CARGA DE PRODUCTOS
+// TIENDA ONLINE - CARGA DE PRODUCTOS
 // ======================================================
 // Antes los productos vivían en un archivo estático
 // (assets/js/productos.js) que había que editar a mano y

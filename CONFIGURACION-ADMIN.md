@@ -1,4 +1,4 @@
-# Panel admin — guía de configuración (Jasyam HN 2.0)
+# Panel admin — guía de configuración (Tienda Online 2.0)
 
 Esta versión agrega un panel de administración (`/admin.html`) para
 agregar, editar y borrar productos sin tocar código ni subir fotos a mano
@@ -15,9 +15,9 @@ abajo (le faltan la base de datos y las contraseñas).
 
 1. Entra a tu proyecto en [vercel.com](https://vercel.com) → pestaña **Storage**.
 2. Clic en **Create Database** → elige **Postgres** (Neon, viene con capa gratis).
-3. Dale un nombre (ej. `jasyamhn-db`) y créala.
+3. Dale un nombre (ej. `tienda-db`) y créala.
 4. En la pantalla siguiente, **Connect Project** → selecciona tu proyecto
-   `jasyamhn-store` → Environment: marca **todas** (Production, Preview,
+   `tienda-online` → Environment: marca **todas** (Production, Preview,
    Development).
 
 Con esto Vercel ya agregó solita la variable `POSTGRES_URL` a tu proyecto.
@@ -25,7 +25,7 @@ Con esto Vercel ya agregó solita la variable `POSTGRES_URL` a tu proyecto.
 ## 3. Conecta almacenamiento para las fotos (Vercel Blob)
 
 1. Misma pestaña **Storage** → **Create Database** → elige **Blob**.
-2. Nómbralo (ej. `jasyamhn-fotos`) y créalo.
+2. Nómbralo (ej. `tienda-fotos`) y créalo.
 3. **Connect Project** → tu proyecto → todos los ambientes, igual que arriba.
 
 Esto agrega la variable `BLOB_READ_WRITE_TOKEN` automáticamente.

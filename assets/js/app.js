@@ -1,5 +1,5 @@
 // =====================================================
-// JASYAM HN
+// TIENDA ONLINE
 // APP.JS
 // =====================================================
 
@@ -220,9 +220,10 @@ document.addEventListener("click", function(e){
     // producto para la tarjeta que arma WhatsApp/Facebook al compartir,
     // y de inmediato manda a quien le dé clic a la página real.
     const url = `${window.location.origin}${window.location.pathname.replace(/[^/]*$/, "")}api/producto-preview?id=${producto.id}`;
+    const nombreTienda = (window.CONFIG_TIENDA && window.CONFIG_TIENDA.nombre) || "Tienda Online";
     const datosCompartir = {
-        title: `${producto.nombre} | Jasyam HN`,
-        text: `Mira "${producto.nombre}" en Jasyam HN`,
+        title: `${producto.nombre} | ${nombreTienda}`,
+        text: `Mira "${producto.nombre}" en ${nombreTienda}`,
         url: url
     };
 

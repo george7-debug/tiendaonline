@@ -1,10 +1,15 @@
 const { sql } = require("../lib/db");
 const { formatearProducto } = require("../lib/productos");
+const { leerConfiguracion } = require("../lib/configuracion");
 
-// Dominio real de la tienda. Las apps que arman la vista previa
-// (WhatsApp, Facebook...) necesitan una URL absoluta para la foto, no
-// una ruta relativa como "assets/img/...".
-const DOMINIO = "https://tiendaonline-pi.vercel.app";
+// Las apps que arman la vista previa (WhatsApp, Facebook...) necesitan
+// una URL absoluta para la foto, no una ruta relativa como
+// "assets/img/...". El dominio se toma de la propia petición, así que la
+// tienda funciona igual con cualquier dirección (o dominio propio).
+function dominioDe(req) {
+    const host = req.headers["x-forwarded-host"] || req.headers.host || "";
+    return host ? `https://${host}` : "";
+}
 
 function escaparHTML(texto) {
     return String(texto ?? "")
@@ -52,8 +57,11 @@ module.exports = async function handler(req, res) {
         );
     }
 
+    const DOMINIO = dominioDe(req);
+    const config = await leerConfiguracion();
+    const nombreTienda = escaparHTML(config.nombre || "Tienda Online");
     const nombre = escaparHTML(producto.nombre);
-    const tituloCompleto = `${nombre} | Jasyam HN`;
+    const tituloCompleto = `${nombre} | ${nombreTienda}`;
 
     const descripcionOriginal = producto.descripcion?.trim()
         || `${producto.marca} · ${producto.categoria} · L ${producto.precio.toFixed(2)}`;
@@ -74,7 +82,7 @@ module.exports = async function handler(req, res) {
     <title>${tituloCompleto}</title>
 
     <meta property="og:type" content="product">
-    <meta property="og:site_name" content="Jasyam HN">
+    <meta property="og:site_name" content="${nombreTienda}">
     <meta property="og:title" content="${tituloCompleto}">
     <meta property="og:description" content="${descripcion}">
     <meta property="og:image" content="${imagen}">

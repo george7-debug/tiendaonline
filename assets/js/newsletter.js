@@ -1,5 +1,5 @@
 // ======================================================
-// JASYAM HN - NEWSLETTER (inicio)
+// TIENDA ONLINE - NEWSLETTER (inicio)
 // ======================================================
 
 document.addEventListener("DOMContentLoaded", function () {

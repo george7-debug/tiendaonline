@@ -1,5 +1,5 @@
 // ======================================================
-// JASYAM HN
+// TIENDA ONLINE
 // Base de datos de productos
 // ======================================================
 
@@ -9,7 +9,7 @@ const productos = [
         id: 1,
         nombre: "Camisa Oversize",
         categoria: "Hombre",
-        marca: "Jasyam HN",
+        marca: "Tienda Online",
         codigo: "BR-001",
 
         precio: 850,
@@ -84,7 +84,7 @@ const productos = [
         id: 2,
         nombre: "Vestido Elegance",
         categoria: "Mujer",
-        marca: "Jasyam HN",
+        marca: "Tienda Online",
         codigo: "BR-002",
 
         precio: 1450,

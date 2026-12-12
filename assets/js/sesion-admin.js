@@ -1,5 +1,5 @@
 // ======================================================
-// JASYAM HN - ESTADO DE SESIÓN ADMIN (navbar)
+// TIENDA ONLINE - ESTADO DE SESIÓN ADMIN (navbar)
 // ======================================================
 // El ícono de personita del navbar es la puerta de entrada al
 // panel admin. Si ya iniciaste sesión, te lleva directo a

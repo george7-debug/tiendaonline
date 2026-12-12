@@ -1,5 +1,5 @@
 // ======================================================
-// JASYAM HN - SONIDOS DE INTERFAZ
+// TIENDA ONLINE - SONIDOS DE INTERFAZ
 // ======================================================
 // Sonidos cortos y sutiles (menos de un cuarto de segundo cada uno),
 // generados directamente en el navegador con la Web Audio API -- no
@@ -26,7 +26,7 @@ function obtenerContextoAudio() {
 // sitio, solo tiene que guardar "no" en esta clave -- todo lo demás ya
 // está listo para respetarlo.
 function sonidosActivados() {
-    return localStorage.getItem("jasyamhn_sonidos") !== "no";
+    return localStorage.getItem("tienda_sonidos") !== "no";
 }
 
 function reproducirTono(frecuenciaInicial, frecuenciaFinal, duracionMs, volumen = 0.12) {

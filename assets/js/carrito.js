@@ -1,10 +1,10 @@
 // ======================================================
-// JASYAM HN - CARRITO DE COMPRAS
+// TIENDA ONLINE - CARRITO DE COMPRAS
 // Se guarda en sessionStorage: se mantiene mientras navegas
 // entre páginas, pero se borra al cerrar la pestaña/navegador.
 // ======================================================
 
-const CARRITO_KEY = "jasyamhn_carrito";
+const CARRITO_KEY = "tienda_carrito";
 
 function obtenerCarrito() {
     try {
@@ -227,7 +227,17 @@ function mostrarToastCarrito(nombreProducto) {
 // coordinar), se registra el pedido en /api/pedidos y se abre WhatsApp
 // para mandar el comprobante o coordinar los detalles.
 
-const NUMERO_WHATSAPP_TIENDA = "50487462985";
+// El número sale de la configuración de la tienda (panel superusuario).
+const numeroWhatsappTienda = () => (window.CONFIG_TIENDA && window.CONFIG_TIENDA.whatsapp) || "";
+
+// Sin WhatsApp configurado no se puede cerrar el pedido: se avisa antes
+// de registrar nada, para no guardar pedidos que no llegan a ningún lado.
+function hayWhatsappConfigurado() {
+    if (numeroWhatsappTienda()) return true;
+    const aviso = "Esta tienda todavía no tiene un WhatsApp configurado, así que no se puede enviar el pedido.";
+    if (typeof mostrarToast === "function") mostrarToast(aviso, "error"); else alert(aviso);
+    return false;
+}
 
 let pagoInfoCache = null;
 
@@ -307,9 +317,10 @@ async function mostrarPanelMetodoPago(carrito, subtotalGeneral) {
 
         document.getElementById("btnConfirmarPago").onclick = (e) => {
             e.preventDefault();
+            if (!hayWhatsappConfigurado()) return;
             registrarPedido(carrito, subtotalGeneral, "transferencia");
             const mensaje = mensajeWhatsappPedido(carrito, subtotalGeneral, "Ya hice la transferencia bancaria, en un momento adjunto el comprobante.");
-            window.open(`https://wa.me/${NUMERO_WHATSAPP_TIENDA}?text=${mensaje}`, "_blank");
+            window.open(`https://wa.me/${numeroWhatsappTienda()}?text=${mensaje}`, "_blank");
         };
 
         return;
@@ -350,9 +361,10 @@ async function mostrarPanelMetodoPago(carrito, subtotalGeneral) {
 
         document.getElementById("btnConfirmarPago").onclick = (e) => {
             e.preventDefault();
+            if (!hayWhatsappConfigurado()) return;
             registrarPedido(carrito, subtotalGeneral, "paypal");
             const mensaje = mensajeWhatsappPedido(carrito, subtotalGeneral, `Ya pagué por PayPal (US$ ${montoUSD}), en un momento adjunto el comprobante.`);
-            window.open(`https://wa.me/${NUMERO_WHATSAPP_TIENDA}?text=${mensaje}`, "_blank");
+            window.open(`https://wa.me/${numeroWhatsappTienda()}?text=${mensaje}`, "_blank");
         };
 
         return;
@@ -368,9 +380,10 @@ async function mostrarPanelMetodoPago(carrito, subtotalGeneral) {
 
     document.getElementById("btnConfirmarPago").onclick = (e) => {
         e.preventDefault();
+        if (!hayWhatsappConfigurado()) return;
         registrarPedido(carrito, subtotalGeneral, "whatsapp");
         const mensaje = mensajeWhatsappPedido(carrito, subtotalGeneral, "");
-        window.open(`https://wa.me/${NUMERO_WHATSAPP_TIENDA}?text=${mensaje}`, "_blank");
+        window.open(`https://wa.me/${numeroWhatsappTienda()}?text=${mensaje}`, "_blank");
     };
 
 }

@@ -1,5 +1,5 @@
 -- ======================================================
--- Jasyam HN — esquema de base de datos
+-- Tienda Online — esquema de base de datos
 -- ======================================================
 -- "colores" queda en una sola columna JSONB porque su forma
 -- (nombre, código, arreglo de imágenes, arreglo de tallas con
@@ -74,3 +74,13 @@ CREATE TABLE IF NOT EXISTS pedidos (
 -- (IF NOT EXISTS hace que sea seguro correr esto las veces que sea).
 ALTER TABLE pedidos ADD COLUMN IF NOT EXISTS estado TEXT NOT NULL DEFAULT 'pendiente';
 ALTER TABLE pedidos ADD COLUMN IF NOT EXISTS metodo_pago TEXT NOT NULL DEFAULT 'whatsapp';
+
+
+-- Configuración de la tienda (nombre, logo, contactos, redes, banco).
+-- Se edita desde la pestaña "Configuración" del panel superusuario, así
+-- que cambiar de negocio no requiere tocar código. Clave -> valor.
+CREATE TABLE IF NOT EXISTS configuracion (
+    clave       TEXT PRIMARY KEY,
+    valor       TEXT NOT NULL DEFAULT '',
+    actualizado TIMESTAMPTZ NOT NULL DEFAULT now()
+);

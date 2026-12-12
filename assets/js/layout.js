@@ -1,5 +1,5 @@
 // ======================================================
-// JASYAM HN - AJUSTE DE ALTURA DEL NAVBAR
+// TIENDA ONLINE - AJUSTE DE ALTURA DEL NAVBAR
 // El navbar es fixed-top (sale del flujo del documento), así que
 // el contenido de abajo necesita un margen igual a su altura real.
 // Antes ese margen estaba "adivinado" con números fijos (85px,

@@ -1,5 +1,5 @@
 // ======================================================
-// JASYAM HN - PANEL SUPERUSUARIO
+// TIENDA ONLINE - PANEL SUPERUSUARIO
 // ======================================================
 
 let actividadCache = [];
@@ -28,6 +28,7 @@ async function revisarSesion() {
             cargarPedidos();
             cargarSuscriptores();
             cargarVisitas();
+            cargarConfiguracion();
             return;
         }
 
@@ -65,6 +66,10 @@ function ajustarPanelParaAdmin() {
     document.querySelector('[data-bs-target="#tabActividad"]')?.closest("li")?.remove();
     document.getElementById("tabActividad")?.remove();
 
+    // La configuración de la tienda (nombre, logo, banco...) es solo del superusuario.
+    document.querySelector('[data-bs-target="#tabConfiguracion"]')?.closest("li")?.remove();
+    document.getElementById("tabConfiguracion")?.remove();
+
     document.getElementById("btnBorrarPedidos")?.remove();
     document.getElementById("btnBorrarSuscriptores")?.remove();
 
@@ -96,6 +101,7 @@ const ETIQUETA_ACCION = {
     cierre_sesion: `<span class="badge bg-secondary"><i class="bi bi-box-arrow-right"></i> Cerró sesión</span>`,
     bloqueo_login: `<span class="badge bg-warning text-dark"><i class="bi bi-shield-exclamation"></i> Bloqueo por intentos</span>`,
     exportar: `<span class="badge bg-info text-dark"><i class="bi bi-download"></i> Exportó</span>`,
+    configuracion: `<span class="badge bg-primary"><i class="bi bi-gear"></i> Configuró</span>`,
 };
 
 function formatearFecha(fechaISO) {
@@ -459,6 +465,7 @@ const TEXTO_ACCION = {
     cierre_sesion: "Cerró sesión",
     bloqueo_login: "Bloqueo por intentos",
     exportar: "Exportó",
+    configuracion: "Configuró",
 };
 
 function filasActividad() {
@@ -774,6 +781,145 @@ function renderizarVisitas(datos) {
     pintarTablaCategoria("cuerpoTablaSistemas", datos.sistemasOperativos);
 
 }
+
+
+// ======================================================
+// CONFIGURACIÓN DE LA TIENDA (solo superusuario)
+// ======================================================
+
+const CAMPOS_CONFIG = {
+    nombre: "cfgNombre",
+    logo_url: "cfgLogoUrl",
+    whatsapp: "cfgWhatsapp",
+    correo: "cfgCorreo",
+    facebook: "cfgFacebook",
+    instagram: "cfgInstagram",
+    tiktok: "cfgTiktok",
+    banco_nombre: "cfgBancoNombre",
+    banco_tipo_cuenta: "cfgBancoTipo",
+    banco_numero: "cfgBancoNumero",
+    banco_titular: "cfgBancoTitular",
+    paypal_usuario: "cfgPaypal",
+};
+
+async function cargarConfiguracion() {
+
+    const alerta = document.getElementById("alertaConfiguracion");
+    alerta.style.display = "none";
+
+    try {
+
+        const respuesta = await fetch("/api/configuracion?todo=1");
+        const datos = await respuesta.json();
+        if (!respuesta.ok) throw new Error(datos.error || "No se pudo cargar la configuración.");
+
+        Object.entries(CAMPOS_CONFIG).forEach(([clave, id]) => {
+            const el = document.getElementById(id);
+            if (!el) return;
+            // El WhatsApp se muestra en formato legible, no como 50487462985.
+            el.value = clave === "whatsapp" ? (datos.whatsapp_texto || "") : (datos[clave] || "");
+        });
+
+        if (datos.logo_url) document.getElementById("cfgLogoVista").src = datos.logo_url;
+
+        // Primera vez: se muestra el aviso de bienvenida y se abre la pestaña.
+        if (!datos.configurado) {
+            document.getElementById("avisoBienvenida").style.display = "block";
+            const boton = document.querySelector('[data-bs-target="#tabConfiguracion"]');
+            if (boton && window.bootstrap) bootstrap.Tab.getOrCreateInstance(boton).show();
+        }
+
+    } catch (error) {
+        alerta.textContent = error.message;
+        alerta.style.display = "block";
+    }
+
+}
+
+// Sube el logo a Blob (mismo endpoint que las fotos de productos) y deja
+// la URL lista en el campo oculto; se guarda al pulsar "Guardar".
+document.getElementById("cfgLogoArchivo").addEventListener("change", async (e) => {
+
+    const archivo = e.target.files[0];
+    if (!archivo) return;
+
+    try {
+
+        const datosBase64 = await new Promise((resolver, rechazar) => {
+            const lector = new FileReader();
+            lector.onload = () => resolver(String(lector.result).split(",")[1]);
+            lector.onerror = () => rechazar(new Error("No se pudo leer la imagen."));
+            lector.readAsDataURL(archivo);
+        });
+
+        const respuesta = await fetch("/api/upload", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                nombreArchivo: archivo.name,
+                nombreDeseado: "logo-tienda",
+                tipo: archivo.type,
+                datosBase64,
+            }),
+        });
+        const datos = await respuesta.json();
+        if (!respuesta.ok) throw new Error(datos.error || "No se pudo subir el logo.");
+
+        document.getElementById("cfgLogoUrl").value = datos.url;
+        document.getElementById("cfgLogoVista").src = datos.url;
+        mostrarToast("Logo subido. Pulsa «Guardar configuración» para aplicarlo.");
+
+    } catch (error) {
+        mostrarToast(error.message, "error");
+        e.target.value = "";
+    }
+
+});
+
+document.getElementById("formConfiguracion").addEventListener("submit", async (e) => {
+
+    e.preventDefault();
+
+    const boton = document.getElementById("btnGuardarConfiguracion");
+    const textoOriginal = boton.innerHTML;
+    boton.disabled = true;
+    boton.innerHTML = `<i class="bi bi-hourglass-split"></i> Guardando...`;
+
+    try {
+
+        const valores = {};
+        Object.entries(CAMPOS_CONFIG).forEach(([clave, id]) => {
+            valores[clave] = document.getElementById(id).value;
+        });
+
+        const respuesta = await fetch("/api/configuracion", {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ valores }),
+        });
+        const datos = await respuesta.json();
+        if (!respuesta.ok) throw new Error(datos.error || "No se pudo guardar.");
+
+        // Se actualiza el recuerdo del navegador (solo lo público) para que
+        // el sitio muestre lo nuevo de inmediato.
+        try {
+            const publico = { ...datos };
+            ["banco_nombre", "banco_tipo_cuenta", "banco_numero", "banco_titular", "paypal_usuario"].forEach(k => delete publico[k]);
+            localStorage.setItem("tienda_config", JSON.stringify(publico));
+        } catch (err) { }
+
+        document.getElementById("avisoBienvenida").style.display = "none";
+        document.getElementById("cfgWhatsapp").value = datos.whatsapp_texto || "";
+        mostrarToast("Configuración guardada. El sitio ya muestra los cambios.");
+
+    } catch (error) {
+        mostrarToast(error.message, "error");
+    } finally {
+        boton.disabled = false;
+        boton.innerHTML = textoOriginal;
+    }
+
+});
 
 // ======================================================
 // ARRANQUE

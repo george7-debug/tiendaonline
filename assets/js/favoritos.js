@@ -1,10 +1,10 @@
 // ======================================================
-// JASYAM HN - FAVORITOS
+// TIENDA ONLINE - FAVORITOS
 // Se guarda en sessionStorage: se mantiene mientras navegas
 // entre páginas, pero se borra al cerrar la pestaña/navegador.
 // ======================================================
 
-const FAVORITOS_KEY = "jasyamhn_favoritos";
+const FAVORITOS_KEY = "tienda_favoritos";
 
 function obtenerFavoritos() {
     try {

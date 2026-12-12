@@ -1,5 +1,5 @@
 // ======================================================
-// JASYAM HN - CATÁLOGO
+// TIENDA ONLINE - CATÁLOGO
 // ======================================================
 
 const contenedor = document.getElementById("catalogoProductos");

@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex, nofollow">
-    <title>Panel superusuario | Jasyam HN</title>
+    <title>Panel superusuario | Tienda Online</title>
 
     <link rel="icon" href="assets/img/logos/shopping-bag.png?v=2">
 
@@ -31,14 +31,14 @@
         <!-- Solo se ve al imprimir (@media print) o al descargar PDF -- en
         pantalla normal el logo/nombre ya está en la barra superior. -->
         <div class="encabezado-impresion">
-            <img src="assets/img/logos/shopping-bag.png?v=2" width="30" height="30" alt="">
-            <strong>Jasyam HN</strong>
+            <img data-cfg-src="logo_url" src="assets/img/logos/shopping-bag.png?v=2" width="30" height="30" alt="">
+            <strong><span data-cfg="nombre">Tienda Online</span></strong>
         </div>
 
         <nav class="admin-topbar">
             <div class="d-flex align-items-center gap-2">
-                <img src="assets/img/logos/shopping-bag.png?v=2" width="32" height="32" alt="">
-                <strong>Jasyam HN</strong>
+                <img data-cfg-src="logo_url" src="assets/img/logos/shopping-bag.png?v=2" width="32" height="32" alt="">
+                <strong><span data-cfg="nombre">Tienda Online</span></strong>
                 <span class="text-muted">/ Panel superusuario</span>
             </div>
             <div class="d-flex align-items-center gap-3">
@@ -78,6 +78,11 @@
                 <li class="nav-item">
                     <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tabVisitas" type="button">
                         <i class="bi bi-graph-up"></i> Visitas
+                    </button>
+                </li>
+                <li class="nav-item">
+                    <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tabConfiguracion" type="button">
+                        <i class="bi bi-gear"></i> Configuración
                     </button>
                 </li>
             </ul>
@@ -315,6 +320,101 @@
 
                 </div>
 
+                <!-- ===================== CONFIGURACIÓN DE LA TIENDA ===================== -->
+                <div class="tab-pane fade" id="tabConfiguracion">
+
+                    <div class="mb-3">
+                        <h2 class="mb-0">Configuración de la tienda</h2>
+                        <p class="text-muted mb-0">Nombre, logo, contactos, redes y datos de pago. Se guardan en la base de datos: no hace falta tocar código ni volver a publicar.</p>
+                    </div>
+
+                    <div id="avisoBienvenida" class="alert alert-info" style="display:none;">
+                        <strong>¡Bienvenido!</strong> Esta tienda todavía no tiene su configuración guardada.
+                        Llena los datos de abajo y pulsa <strong>Guardar configuración</strong>.
+                    </div>
+
+                    <div id="alertaConfiguracion" class="alert alert-danger" style="display:none;"></div>
+
+                    <form id="formConfiguracion" autocomplete="off">
+
+                        <div class="row g-4">
+
+                            <div class="col-lg-6">
+                                <h5 class="mb-3">Negocio</h5>
+
+                                <label class="form-label" for="cfgNombre">Nombre de la tienda</label>
+                                <input type="text" class="form-control mb-3" id="cfgNombre" maxlength="80" placeholder="Ej. Mi Tienda HN">
+
+                                <label class="form-label" for="cfgLogoArchivo">Logo</label>
+                                <div class="d-flex align-items-center gap-3 mb-1">
+                                    <img id="cfgLogoVista" src="assets/img/logos/shopping-bag.png" width="56" height="56" alt="" style="object-fit:contain;border:1px solid #dee2e6;border-radius:8px;padding:4px;background:#fff;">
+                                    <input type="file" class="form-control" id="cfgLogoArchivo" accept="image/png,image/jpeg,image/webp">
+                                </div>
+                                <div class="form-text mb-3">PNG con fondo transparente, cuadrado, de 512 × 512 px o más (máximo 4 MB). Se aplica a las barras, el login y el ícono de la pestaña.</div>
+                                <input type="hidden" id="cfgLogoUrl">
+
+                                <h5 class="mb-3 mt-4">Contacto</h5>
+
+                                <label class="form-label" for="cfgWhatsapp">WhatsApp de la tienda</label>
+                                <input type="text" class="form-control mb-1" id="cfgWhatsapp" maxlength="20" placeholder="Ej. 8746-2985">
+                                <div class="form-text mb-3">Ahí llegan los pedidos del carrito. Si pones 8 dígitos se agrega el +504 de Honduras.</div>
+
+                                <label class="form-label" for="cfgCorreo">Correo (opcional)</label>
+                                <input type="text" class="form-control mb-1" id="cfgCorreo" maxlength="120" placeholder="Si lo dejas vacío dirá «Próximamente»">
+                            </div>
+
+                            <div class="col-lg-6">
+                                <h5 class="mb-3">Redes sociales</h5>
+                                <div class="form-text mb-2">Enlaces completos que empiecen con https://. Si dejas una vacía, su ícono se oculta.</div>
+
+                                <label class="form-label" for="cfgFacebook">Facebook</label>
+                                <input type="text" class="form-control mb-3" id="cfgFacebook" maxlength="300" placeholder="https://www.facebook.com/...">
+
+                                <label class="form-label" for="cfgInstagram">Instagram</label>
+                                <input type="text" class="form-control mb-3" id="cfgInstagram" maxlength="300" placeholder="https://www.instagram.com/...">
+
+                                <label class="form-label" for="cfgTiktok">TikTok</label>
+                                <input type="text" class="form-control mb-3" id="cfgTiktok" maxlength="300" placeholder="https://www.tiktok.com/@...">
+
+                                <h5 class="mb-3 mt-4">Datos de pago</h5>
+                                <div class="form-text mb-2">Se muestran al cliente cuando elige pagar por transferencia o PayPal.</div>
+
+                                <div class="row g-2">
+                                    <div class="col-sm-6">
+                                        <label class="form-label" for="cfgBancoNombre">Banco</label>
+                                        <input type="text" class="form-control" id="cfgBancoNombre" maxlength="80">
+                                    </div>
+                                    <div class="col-sm-6">
+                                        <label class="form-label" for="cfgBancoTipo">Tipo de cuenta</label>
+                                        <input type="text" class="form-control" id="cfgBancoTipo" maxlength="40" placeholder="Ahorros / Cheques">
+                                    </div>
+                                    <div class="col-sm-6">
+                                        <label class="form-label" for="cfgBancoNumero">Número de cuenta</label>
+                                        <input type="text" class="form-control" id="cfgBancoNumero" maxlength="40">
+                                    </div>
+                                    <div class="col-sm-6">
+                                        <label class="form-label" for="cfgBancoTitular">Titular</label>
+                                        <input type="text" class="form-control" id="cfgBancoTitular" maxlength="100">
+                                    </div>
+                                    <div class="col-12">
+                                        <label class="form-label" for="cfgPaypal">Usuario de PayPal.me (opcional)</label>
+                                        <input type="text" class="form-control" id="cfgPaypal" maxlength="60" placeholder="Solo el usuario, sin paypal.me/">
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div class="mt-4">
+                            <button type="submit" class="btn btn-dark" id="btnGuardarConfiguracion">
+                                <i class="bi bi-check2-circle"></i> Guardar configuración
+                            </button>
+                        </div>
+
+                    </form>
+
+                </div>
+
             </div>
 
         </div>
@@ -327,5 +427,6 @@
     <script src="assets/js/notificaciones.js"></script>
     <script src="assets/js/super.js"></script>
 
+    <script src="assets/js/configuracion.js"></script>
 </body>
 </html>

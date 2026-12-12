@@ -1,5 +1,5 @@
 // ======================================================
-// JASYAM HN - BUSCADOR DEL NAVBAR
+// TIENDA ONLINE - BUSCADOR DEL NAVBAR
 // Redirige al catálogo con el término de búsqueda en la URL.
 // catalogo.js se encarga de leer ?buscar=... y aplicar el filtro.
 // ======================================================

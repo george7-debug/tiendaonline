@@ -1,10 +1,11 @@
 // ======================================================
-// JASYAM HN - INTEGRACIÓN WHATSAPP
+// TIENDA ONLINE - INTEGRACIÓN WHATSAPP
 // El sitio es estático (sin backend), así que el formulario
 // de contacto arma el mensaje y lo envía por WhatsApp.
 // ======================================================
 
-const NUMERO_WHATSAPP = "50487462985";
+// El número sale de la configuración de la tienda (panel superusuario).
+const numeroWhatsapp = () => (window.CONFIG_TIENDA && window.CONFIG_TIENDA.whatsapp) || "";
 
 document.addEventListener("DOMContentLoaded", function () {
 
@@ -27,7 +28,13 @@ document.addEventListener("DOMContentLoaded", function () {
             `Asunto: ${asunto}%0A` +
             `Mensaje: ${mensaje}`;
 
-        window.open(`https://wa.me/${NUMERO_WHATSAPP}?text=${texto}`, "_blank");
+        if (!numeroWhatsapp()) {
+            const aviso = "Esta tienda todavía no tiene un WhatsApp configurado. Intenta más tarde.";
+            if (typeof mostrarToast === "function") mostrarToast(aviso, "error"); else alert(aviso);
+            return;
+        }
+
+        window.open(`https://wa.me/${numeroWhatsapp()}?text=${texto}`, "_blank");
 
         form.reset();
 
