@@ -1,5 +1,5 @@
 const { sql } = require("../lib/db");
-const { esSuperusuario } = require("../lib/auth");
+const { estaAutenticado, obtenerRol } = require("../lib/auth");
 const { registrarBitacora } = require("../lib/bitacora");
 const {
     CLAVES_PUBLICAS, CLAVES_PAGO, CLAVES_URL,
@@ -7,8 +7,8 @@ const {
 } = require("../lib/configuracion");
 
 // GET  -> configuración pública de la tienda (sin sesión). Con ?todo=1 y
-//         sesión de superusuario, incluye también los datos de pago.
-// PUT  -> solo superusuario: guarda los valores del formulario de la
+//         sesión (admin o superusuario), incluye también los datos de pago.
+// PUT  -> admin o superusuario: guarda los valores del formulario de la
 //         pestaña "Configuración".
 
 function armarRespuesta(guardado, incluirPago) {
@@ -40,15 +40,16 @@ module.exports = async function handler(req, res) {
 
     if (req.method === "GET") {
         const guardado = await leerConfiguracion();
-        const incluirPago = req.query?.todo === "1" && esSuperusuario(req);
+        const incluirPago = req.query?.todo === "1" && estaAutenticado(req);
         res.setHeader("Cache-Control", "no-store");
         return res.status(200).json(armarRespuesta(guardado, incluirPago));
     }
 
     if (req.method === "PUT") {
 
-        if (!esSuperusuario(req)) {
-            return res.status(403).json({ error: "Solo el superusuario puede cambiar la configuración." });
+        // Pueden cambiarla el admin y el superusuario.
+        if (!estaAutenticado(req)) {
+            return res.status(401).json({ error: "Inicia sesión para cambiar la configuración." });
         }
 
         const entrada = (req.body && req.body.valores) || {};
@@ -94,7 +95,7 @@ module.exports = async function handler(req, res) {
             `;
 
             await registrarBitacora({
-                rol: "superusuario",
+                rol: obtenerRol(req),
                 accion: "configuracion",
                 productoId: null,
                 productoNombre: "Configuración de la tienda",

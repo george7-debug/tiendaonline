@@ -1,5 +1,5 @@
 // ======================================================
-// TIENDA ONLINE - PANEL SUPERUSUARIO
+// JASYAM HN - PANEL SUPERUSUARIO
 // ======================================================
 
 let actividadCache = [];
@@ -41,6 +41,7 @@ async function revisarSesion() {
             ajustarPanelParaAdmin();
             elCargando.style.display = "none";
             elApp.style.display = "block";
+            cargarConfiguracion();
             cargarPedidos();
             cargarSuscriptores();
             cargarVisitas();
@@ -65,10 +66,6 @@ function ajustarPanelParaAdmin() {
 
     document.querySelector('[data-bs-target="#tabActividad"]')?.closest("li")?.remove();
     document.getElementById("tabActividad")?.remove();
-
-    // La configuración de la tienda (nombre, logo, banco...) es solo del superusuario.
-    document.querySelector('[data-bs-target="#tabConfiguracion"]')?.closest("li")?.remove();
-    document.getElementById("tabConfiguracion")?.remove();
 
     document.getElementById("btnBorrarPedidos")?.remove();
     document.getElementById("btnBorrarSuscriptores")?.remove();
@@ -784,7 +781,7 @@ function renderizarVisitas(datos) {
 
 
 // ======================================================
-// CONFIGURACIÓN DE LA TIENDA (solo superusuario)
+// CONFIGURACIÓN DE LA TIENDA (admin y superusuario)
 // ======================================================
 
 const CAMPOS_CONFIG = {
@@ -905,7 +902,7 @@ document.getElementById("formConfiguracion").addEventListener("submit", async (e
         try {
             const publico = { ...datos };
             ["banco_nombre", "banco_tipo_cuenta", "banco_numero", "banco_titular", "paypal_usuario"].forEach(k => delete publico[k]);
-            localStorage.setItem("tienda_config", JSON.stringify(publico));
+            localStorage.setItem("jasyamhn_config", JSON.stringify(publico));
         } catch (err) { }
 
         document.getElementById("avisoBienvenida").style.display = "none";
