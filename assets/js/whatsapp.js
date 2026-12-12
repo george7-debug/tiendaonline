@@ -4,7 +4,7 @@
 // de contacto arma el mensaje y lo envía por WhatsApp.
 // ======================================================
 
-const NUMERO_WHATSAPP = "50489552931";
+const NUMERO_WHATSAPP = "50487462985";
 
 document.addEventListener("DOMContentLoaded", function () {
 

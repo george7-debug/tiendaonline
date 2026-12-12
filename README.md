@@ -195,7 +195,7 @@ avisos de éxito/error.
 
 ## 📌 Número de WhatsApp
 
-El número de la tienda es `+504 8955-2931`. Si en el futuro cambia,
+El número de la tienda es `+504 8746-2985`. Si en el futuro cambia,
 actualízalo en:
 - Las 9 páginas públicas (botón flotante de WhatsApp y topbar de contacto)
 - `assets/js/carrito.js` (constante `NUMERO_WHATSAPP_TIENDA`)

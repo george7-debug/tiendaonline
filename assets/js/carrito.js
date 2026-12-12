@@ -227,7 +227,7 @@ function mostrarToastCarrito(nombreProducto) {
 // coordinar), se registra el pedido en /api/pedidos y se abre WhatsApp
 // para mandar el comprobante o coordinar los detalles.
 
-const NUMERO_WHATSAPP_TIENDA = "50489552931";
+const NUMERO_WHATSAPP_TIENDA = "50487462985";
 
 let pagoInfoCache = null;
 
