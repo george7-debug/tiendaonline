@@ -14,7 +14,7 @@
 // hay una sesión de verdad -- a un visitante normal sin sesión esto no
 // le hace nada.
 
-const MINUTOS_INACTIVIDAD = 0.5; // 0.5 = 30 segundos (SOLO PARA PROBAR -- volver a poner 15 después)
+const MINUTOS_INACTIVIDAD = 10; // minutos sin actividad antes de cerrar la sesión
 const MS_INACTIVIDAD = MINUTOS_INACTIVIDAD * 60 * 1000;
 
 let temporizadorInactividad = null;
