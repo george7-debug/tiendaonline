@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="assets/img/logos/shopping-bag.png">
+    <link rel="manifest" href="/manifest.json">
+    <link rel="apple-touch-icon" href="/assets/img/logos/icono-192.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <meta name="apple-mobile-web-app-title" content="Jasyam HN">
+    <meta name="theme-color" content="#111111">
+
+    <title>Contacto | Jasyam HN</title>
+    <meta name="description" content="¿Tienes dudas sobre un pedido? Escríbenos, con gusto te ayudamos.">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Jasyam HN">
+    <meta property="og:title" content="Contacto | Jasyam HN">
+    <meta property="og:description" content="¿Tienes dudas sobre un pedido? Escríbenos, con gusto te ayudamos.">
+    <meta property="og:image" content="https://jasyamhn.vercel.app/assets/img/banners/banner1.jpg">
+    <meta property="og:url" content="https://jasyamhn.vercel.app/contacto.html">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Contacto | Jasyam HN">
+    <meta name="twitter:description" content="¿Tienes dudas sobre un pedido? Escríbenos, con gusto te ayudamos.">
+    <meta name="twitter:image" content="https://jasyamhn.vercel.app/assets/img/banners/banner1.jpg">
+
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="assets/css/variables.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/components.css">
+    <link rel="stylesheet" href="assets/css/animations.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+
+    <script>
+        window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+    </script>
+    <script defer src="/_vercel/insights/script.js"></script>
+</head>
+
+<body>
+
+    <!-- TOP BAR -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <span><i class="bi bi-truck"></i> Envíos disponibles a toda Honduras</span>
+                </div>
+                <div class="col-lg-6 text-end">
+                    <a href="#"><i class="bi bi-facebook"></i></a>
+                    <a href="#"><i class="bi bi-instagram"></i></a>
+                    <a href="#"><i class="bi bi-tiktok"></i></a>
+                    <span class="ms-3"><i class="bi bi-telephone"></i> +504 8955-2931</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg fixed-top navbar-light bg-white shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold fs-3" href="index.html">
+                <img src="assets/img/logos/shopping-bag.png" alt="Jasyam HN" width="45" height="45">
+                Jasyam HN</a>
+            <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="menu">
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="catalogo.html">Catálogo</a></li>
+                    <li class="nav-item"><a class="nav-link" href="nosotros.html">Nosotros</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="contacto.html">Contacto</a></li>
+                </ul>
+                <form class="d-flex ms-lg-4" id="formBusquedaNav">
+                    <input class="form-control buscador" id="inputBusquedaNav" placeholder="Buscar...">
+                </form>
+                <div class="iconos-navbar">
+                    <a href="favorito.html" title="Favoritos">
+                        <i class="bi bi-heart"></i>
+                        <span id="contadorFavoritos">0</span>
+                    </a>
+                    <a href="carrito.html">
+                        <i class="bi bi-bag"></i>
+                        <span id="contadorCarrito">0</span>
+                    </a>
+                    <a href="login.html" id="iconoCuenta" title="Iniciar sesión"><i class="bi bi-person"></i></a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ENCABEZADO -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Contáctanos</h1>
+            <p>¿Tienes dudas sobre un pedido? Escríbenos, con gusto te ayudamos.</p>
+        </div>
+    </section>
+
+    <!-- INFO RÁPIDA -->
+    <section class="py-5">
+        <div class="container">
+
+            <div class="row g-4 mb-5">
+
+                <div class="col-lg-4 col-md-6" data-aos="fade-up">
+                    <div class="info-contacto-card">
+                        <i class="bi bi-geo-alt"></i>
+                        <h5>Ubicación</h5>
+                        <p class="text-muted mb-0">El Progreso, Yoro, Honduras</p>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="150">
+                    <div class="info-contacto-card">
+                        <i class="bi bi-telephone"></i>
+                        <h5>Teléfono</h5>
+                        <p class="text-muted mb-0">+504 8955-2931</p>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
+                    <div class="info-contacto-card">
+                        <i class="bi bi-envelope"></i>
+                        <h5>Correo</h5>
+                        <p class="text-muted mb-0">jasyamhn@gmail.com</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- FORMULARIO -->
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+
+                    <div class="text-center mb-4">
+                        <h2 class="fw-bold">Envíanos un mensaje</h2>
+                        <p class="text-muted">Te responderemos por WhatsApp lo antes posible.</p>
+                    </div>
+
+                    <form class="form-contacto" id="formContacto">
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <label for="nombreContacto">Nombre</label>
+                                <input type="text" class="form-control" id="nombreContacto" placeholder="Tu nombre" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="telefonoContacto">Teléfono</label>
+                                <input type="tel" class="form-control" id="telefonoContacto" placeholder="Tu número" required>
+                            </div>
+                        </div>
+
+                        <label for="asuntoContacto">Asunto</label>
+                        <input type="text" class="form-control" id="asuntoContacto" placeholder="¿En qué podemos ayudarte?" required>
+
+                        <label for="mensajeContacto">Mensaje</label>
+                        <textarea class="form-control" id="mensajeContacto" rows="5" placeholder="Escribe tu mensaje aquí..." required></textarea>
+
+                        <button type="submit" class="btn btn-dark btn-lg w-100">
+                            <i class="bi bi-whatsapp"></i> Enviar por WhatsApp
+                        </button>
+
+                    </form>
+
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+      <!--==================== FOOTER ====================-->
+        <footer class="footer">
+            <div class="container">
+                <div class="row gy-5">
+                    <!-- Logo -->
+                    <div class="col-lg-4">
+                        <h3 class="footer-logo">
+                            Jasyam HN
+                        </h3>
+                        <p>
+                            Moda para hombres y mujeres con diseños modernos,
+                            calidad garantizada y envíos a todo Honduras.
+                        </p>
+                        <div class="footer-social">
+                            <a href="https://www.facebook.com/profile.php?id=61592675617241" target="_blank">
+                                <i class="bi bi-facebook">
+                                </i>
+                            </a>
+                            <a href="https://www.instagram.com/" target="_blank">
+                                <i class="bi bi-instagram">
+                                </i>
+                            </a>
+                            <a href="https://www.tiktok.com/es/" target="_blank">
+                                <i class="bi bi-tiktok">
+                                </i>
+                            </a>
+                            <a href="https://wa.me/50489552931" target="_blank">
+                                <i class="bi bi-whatsapp">
+                                </i>
+                            </a>
+                        </div>
+                    </div>
+                    <!-- Enlaces -->
+                    <div class="col-lg-2">
+                        <h5>
+                            Empresa
+                        </h5>
+                        <ul>
+                            <li>
+                                <a href="index.html">
+                                    Inicio
+                                </a>
+                            </li>
+                            <li>
+                                <a href="nosotros.html">
+                                    Nosotros
+                                </a>
+                            </li>
+                            <li>
+                                <a href="catalogo.html">
+                                    Catálogo
+                                </a>
+                            </li>
+                            <li>
+                                <a href="contacto.html">
+                                    Contacto
+                                </a>
+                            </li>
+                            <li>
+                                <a href="politicas.html">
+                                    Políticas
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                    <!-- Categorías -->
+                    <div class="col-lg-3">
+                        <h5>
+                            Categorías
+                        </h5>
+                        <ul>
+                            <li class="foot-item">
+                                <a class="foot-link" href="catalogo.html?categoria=Hombre">
+                                    Hombre
+                                </a>
+                            </li>
+                            <li class="foot-item">
+                                <a class="foot-link" href="catalogo.html?categoria=Mujer">
+                                    Mujer
+                                </a>
+                            </li>
+                            <li class="foot-item">
+                                <a class="foot-link" href="catalogo.html?categoria=Calzado">
+                                    Calzado
+                                </a>
+                            </li>
+                            <li class="foot-item">
+                                <a class="foot-link" href="catalogo.html?categoria=Accesorios">
+                                    Accesorios
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                    <!-- Contacto -->
+                    <div class="col-lg-3">
+                        <h5>
+                            Contacto
+                        </h5>
+                        <p>
+                            <i class="bi bi-geo-alt">
+                            </i>
+                            El Progreso, Yoro, Honduras
+                        </p>
+                        <p>
+                            <i class="bi bi-telephone">
+                            </i>
+                            +504 8955-2931
+                        </p>
+                        <p>
+                            <i class="bi bi-envelope">
+                            </i>
+                            jasyamhn@gmail.com
+                        </p>
+                    </div>
+                </div>
+                <hr>
+                <div class="footer-bottom">
+                    <div class="row text-center">
+                        <div class="col-12 mb-2">
+                            © 2026 Jasyam HN | Todos los derechos reservados.
+                        </div>
+                        <div class="col-12">
+                            <i class="bi bi-credit-card fs-3 me-2"></i>
+                            <i class="bi bi-paypal fs-3 me-2"></i>
+                            <i class="bi bi-bank fs-3"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </footer>
+
+    <a href="carrito.html" class="carrito-flotante" id="botonCarritoFlotante" title="Ver carrito">
+        <i class="bi bi-bag-fill"></i>
+        <span id="contadorCarritoFlotante">0</span>
+    </a>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+    <script>AOS.init({ duration: 900, once: true });</script>
+    <script src="assets/js/productos-cargar.js"></script>
+    <script src="assets/js/sonidos.js"></script>
+    <script src="assets/js/carrito.js"></script>
+    <script src="assets/js/favoritos.js"></script>
+    <script src="assets/js/buscador.js"></script>
+    <script src="assets/js/whatsapp.js"></script>
+    <script src="assets/js/layout.js"></script>
+    <script src="assets/js/inactividad.js"></script>
+    <script src="assets/js/sesion-admin.js"></script>
+
+</body>
+
+</html>

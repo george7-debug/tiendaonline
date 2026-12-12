@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Panel admin | Jasyam HN</title>
+
+    <link rel="icon" href="assets/img/logos/shopping-bag.png">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="assets/css/variables.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/components.css">
+    <link rel="stylesheet" href="assets/css/admin.css">
+
+</head>
+<body>
+
+    <!-- Se oculta todo hasta confirmar que hay sesión de admin activa
+    (ver assets/js/admin.js -> revisarSesion()), para no dejar ver ni por
+    un instante el panel a quien no inició sesión. -->
+    <div id="cargandoSesion" class="admin-cargando">
+        <div class="spinner-border text-dark"></div>
+    </div>
+
+    <div id="appAdmin" style="display:none;">
+
+        <!-- Solo se ve al imprimir (@media print) o al descargar PDF -- en
+        pantalla normal el logo/nombre ya está en la barra superior. -->
+        <div class="encabezado-impresion">
+            <img src="assets/img/logos/shopping-bag.png?v=2" width="30" height="30" alt="">
+            <strong>Jasyam HN</strong>
+        </div>
+
+        <!-- BARRA SUPERIOR -->
+        <nav class="admin-topbar">
+            <div class="d-flex align-items-center gap-2">
+                <img src="assets/img/logos/shopping-bag.png" width="32" height="32" alt="">
+                <strong>Jasyam HN</strong>
+                <span class="text-muted">/ Panel admin</span>
+            </div>
+            <div class="d-flex align-items-center gap-3">
+                <a href="super.html" class="btn btn-sm btn-outline-dark" id="linkPanelSuper" style="display:none;">
+                    <i class="bi bi-clock-history"></i> Actividad y pedidos
+                </a>
+                <a href="index.html" class="btn btn-sm btn-outline-dark">
+                    <i class="bi bi-box-arrow-up-right"></i> Ver tienda
+                </a>
+                <button class="btn btn-sm btn-dark" id="btnCerrarSesion">
+                    Cerrar sesión
+                </button>
+            </div>
+        </nav>
+
+        <div class="container py-4">
+
+            <!-- ===================== LISTA DE PRODUCTOS ===================== -->
+            <div id="vistaLista">
+
+                <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+                    <div>
+                        <h2 class="mb-0">Productos</h2>
+                        <p class="text-muted mb-0" id="totalProductos"></p>
+                    </div>
+                    <div class="d-flex gap-2 flex-wrap">
+                        <button class="btn btn-outline-dark no-imprimir" id="btnDescargarInventario">
+                            <i class="bi bi-download"></i> Descargar CSV
+                        </button>
+                        <button class="btn btn-outline-dark no-imprimir" id="btnImprimirInventario">
+                            <i class="bi bi-printer"></i> Imprimir / PDF
+                        </button>
+                        <button class="btn btn-dark no-imprimir" id="btnNuevoProducto">
+                            <i class="bi bi-plus-lg"></i> Nuevo producto
+                        </button>
+                    </div>
+                </div>
+
+                <div id="alertaLista" class="alert alert-danger" style="display:none;"></div>
+
+                <div class="table-responsive">
+                    <table class="table align-middle admin-tabla">
+                        <thead>
+                            <tr>
+                                <th>Foto</th>
+                                <th>Producto</th>
+                                <th>Categoría</th>
+                                <th>Precio</th>
+                                <th>Stock</th>
+                                <th>Estado</th>
+                                <th class="text-end">Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="cuerpoTablaProductos">
+                        </tbody>
+                    </table>
+                </div>
+
+                <div id="listaVacia" class="estado-vacio" style="display:none;">
+                    <i class="bi bi-box-seam"></i>
+                    <h3>Todavía no hay productos</h3>
+                    <p class="text-muted">Agrega el primero con el botón de arriba.</p>
+                </div>
+
+            </div>
+
+            <!-- ===================== FORMULARIO (crear / editar) ===================== -->
+            <div id="vistaFormulario" style="display:none;">
+
+                <div class="d-flex align-items-center gap-3 mb-4">
+                    <button class="btn btn-outline-dark btn-sm" id="btnVolverLista">
+                        <i class="bi bi-arrow-left"></i> Volver
+                    </button>
+                    <h2 class="mb-0" id="tituloFormulario">Nuevo producto</h2>
+                </div>
+
+                <div id="alertaFormulario" class="alert alert-danger" style="display:none;"></div>
+
+                <form id="formProducto">
+
+                    <input type="hidden" id="productoId">
+
+                    <div class="admin-card mb-4">
+                        <h5 class="mb-3">Información general</h5>
+
+                        <div class="row g-3">
+
+                            <div class="col-md-6">
+                                <label class="form-label">Nombre *</label>
+                                <input type="text" class="form-control" id="campoNombre" required>
+                            </div>
+
+                            <div class="col-md-3">
+                                <label class="form-label">Categoría *</label>
+                                <input type="text" class="form-control" id="campoCategoria" list="listaCategorias" required>
+                                <datalist id="listaCategorias">
+                                    <option value="Hombre">
+                                    <option value="Mujer">
+                                    <option value="Calzado">
+                                    <option value="Accesorios">
+                                </datalist>
+                            </div>
+
+                            <div class="col-md-3">
+                                <label class="form-label">Marca *</label>
+                                <input type="text" class="form-control" id="campoMarca" required>
+                            </div>
+
+                            <div class="col-md-3">
+                                <label class="form-label">Código</label>
+                                <input type="text" class="form-control" id="campoCodigo" placeholder="Se genera solo">
+                                <small class="text-muted" id="ayudaCodigo"></small>
+                            </div>
+
+                            <div class="col-md-3">
+                                <label class="form-label">Precio (L) *</label>
+                                <input type="number" step="0.01" min="0" class="form-control" id="campoPrecio" required>
+                            </div>
+
+                            <div class="col-md-3">
+                                <label class="form-label">Descuento (%)</label>
+                                <input type="number" min="0" max="100" class="form-control" id="campoDescuento" value="0">
+                            </div>
+
+                            <div class="col-md-3">
+                                <label class="form-label">Estrellas (1-5)</label>
+                                <input type="number" min="1" max="5" class="form-control" id="campoEstrellas" value="5">
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">Material</label>
+                                <input type="text" class="form-control" id="campoMaterial">
+                            </div>
+
+                            <div class="col-12">
+                                <label class="form-label">Descripción</label>
+                                <textarea class="form-control" id="campoDescripcion" rows="2"></textarea>
+                            </div>
+
+                            <div class="col-12 d-flex gap-4 mt-2">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="campoNuevo">
+                                    <label class="form-check-label" for="campoNuevo">Nuevo</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="campoOferta">
+                                    <label class="form-check-label" for="campoOferta">En oferta</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="campoVendido">
+                                    <label class="form-check-label" for="campoVendido">Más vendido</label>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="admin-card mb-4">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h5 class="mb-0">Colores</h5>
+                            <button type="button" class="btn btn-sm btn-outline-dark" id="btnAgregarColor">
+                                <i class="bi bi-plus-lg"></i> Agregar color
+                            </button>
+                        </div>
+
+                        <div id="listaColores">
+                            <!-- Las tarjetas de color las arma admin.js -->
+                        </div>
+
+                        <p class="text-muted mb-0" id="sinColores">
+                            Este producto todavía no tiene colores. Agrega al menos uno.
+                        </p>
+
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-dark btn-lg" id="btnGuardarProducto">
+                            Guardar producto
+                        </button>
+                        <button type="button" class="btn btn-outline-dark btn-lg" id="btnCancelarFormulario">
+                            Cancelar
+                        </button>
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Plantilla de una tarjeta de color (la clona admin.js con JS) -->
+    <template id="plantillaColor">
+        <div class="admin-color-card" data-indice="">
+
+            <div class="d-flex justify-content-between align-items-start mb-3">
+                <div class="d-flex align-items-center gap-2">
+                    <input type="color" class="form-control form-control-color campo-color-codigo" value="#111111" title="Color">
+                    <input type="text" class="form-control campo-color-nombre" placeholder="Nombre del color (ej. Azul)" style="max-width:220px;">
+                </div>
+                <button type="button" class="btn btn-sm btn-outline-danger btn-quitar-color">
+                    <i class="bi bi-trash"></i>
+                </button>
+            </div>
+
+            <label class="form-label small fw-semibold">Fotos</label>
+            <div class="admin-fotos-grid campo-color-fotos"></div>
+            <input type="file" accept="image/*" multiple class="form-control form-control-sm campo-color-input-foto mb-3" style="max-width:320px;">
+
+            <label class="form-label small fw-semibold">Tallas y stock</label>
+            <div class="campo-color-tallas mb-2"></div>
+            <button type="button" class="btn btn-sm btn-outline-dark btn-agregar-talla">
+                <i class="bi bi-plus-lg"></i> Agregar talla
+            </button>
+
+        </div>
+    </template>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/inactividad.js"></script>
+    <script src="assets/js/sonidos.js"></script>
+    <script src="assets/js/notificaciones.js"></script>
+    <script src="assets/js/admin.js"></script>
+
+</body>
+</html>

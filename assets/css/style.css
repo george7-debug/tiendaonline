@@ -1,0 +1,932 @@
+/*==================================================
+    JASYAM HN — style.css
+    Estilos base del sitio: reset, navbar, tarjetas de
+    producto, hero y todas las secciones de index.html.
+    (Los componentes reutilizables de páginas internas
+    -carrito, contacto, 404, etc- viven en components.css)
+===================================================*/
+
+/*==================================================
+    1. RESET Y BASE
+===================================================*/
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+    overflow-x:hidden;   /* en móvil, html (no body) suele ser quien de verdad controla el scroll -- sin esto, las animaciones AOS que entran desde el lado (fade-left/fade-right) pueden "estirar" la página y crear scroll horizontal fantasma */
+}
+
+body{
+    font-family:var(--font);
+    background:#fff;
+    color:var(--text);
+    overflow-x:hidden;
+}
+
+img{
+    width:100%;
+    display:block;
+}
+
+a{
+    text-decoration:none;
+    transition:var(--transition);
+}
+
+ul{
+    list-style:none;
+    padding:0;
+    margin:0;
+}
+
+/* Padding vertical por defecto de cualquier <section>. Las secciones que
+necesitan otro valor (benefits, promo-banner, testimonios, newsletter,
+counter-section) lo pisan con su propia clase, que pesa más. */
+section{
+    padding:90px 0;
+}
+
+.container{
+    max-width:1320px;
+}
+
+/*==================================================
+    2. NAVBAR
+===================================================*/
+
+.navbar{
+    padding:18px 0;
+    transition:.4s;
+    background:white !important;
+}
+
+.navbar-brand{
+    font-size:2rem;
+    font-weight:700;
+    letter-spacing:1px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+/* El reset global "img{width:100%;display:block}" (para que las imágenes
+de producto/banners llenen su contenedor) no debe aplicarle al logo del
+navbar, o crece a su tamaño real y se apila arriba del texto en vez de
+quedar a la par, como en Zara/Nike. */
+.navbar-brand img{
+    width:45px;
+    height:45px;
+    object-fit:contain;
+    display:block;
+}
+
+.nav-link{
+    font-weight:500;
+    margin-left:18px;
+    color:#222 !important;
+    position:relative;
+}
+
+/* Subrayado animado que crece de izquierda a derecha al pasar el mouse */
+.nav-link::after{
+    content:"";
+    position:absolute;
+    left:0;
+    bottom:-5px;
+    width:0;
+    height:2px;
+    background:black;
+    transition:.3s;
+}
+
+.nav-link:hover::after{
+    width:100%;
+}
+
+.navbar .btn{
+    padding:10px 22px;
+    border-radius:var(--radius-pill);
+}
+
+/*======== Buscador del navbar ========*/
+
+.buscador{
+    width:230px;
+    border-radius:40px;
+    padding:10px 18px;
+    border:1px solid #ddd;
+}
+
+.buscador:focus{
+    box-shadow:none;
+    border-color:var(--primary);
+}
+
+/*======== Iconos del navbar (favoritos, carrito, cuenta) ========*/
+
+.iconos-navbar{
+    display:flex;
+    align-items:center;
+    gap:20px;
+    margin-left:25px;
+}
+
+.iconos-navbar a{
+    color:#222;
+    font-size:1.3rem;
+    position:relative;
+}
+
+/* Burbuja con el contador (favoritos/carrito) */
+.iconos-navbar span{
+    position:absolute;
+    top:-8px;
+    right:-10px;
+    width:18px;
+    height:18px;
+    background:var(--primary);
+    color:white;
+    font-size:.7rem;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+/*======== Barra superior (envíos, redes, teléfono) ========*/
+
+.top-bar{
+    background:var(--primary);
+    color:white;
+    padding:8px 0;
+    font-size:.9rem;
+}
+
+.top-bar a{
+    color:white;
+    margin-left:12px;
+}
+
+.top-bar i{
+    margin-right:5px;
+}
+
+/*==================================================
+    3. HERO (slider principal de index.html)
+===================================================*/
+
+.hero{
+    margin-top:var(--navbar-height);
+}
+
+.hero .swiper{
+    height:88vh;
+    border-radius:0 0 40px 40px;
+    overflow:hidden;
+}
+
+.hero .swiper-slide{
+    position:relative;
+    display:flex;
+    align-items:center;
+}
+
+.hero img{
+    position:absolute;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.hero-overlay{
+    position:absolute;
+    inset:0;
+    background:linear-gradient(to right, rgba(0,0,0,.75), rgba(0,0,0,.25));
+}
+
+.hero-content{
+    position:relative;
+    z-index:20;
+    max-width:620px;
+    color:white;
+}
+
+.hero-subtitle{
+    display:inline-block;
+    padding:8px 20px;
+    background:rgba(255,255,255,.15);
+    border-radius:var(--radius-pill);
+    backdrop-filter:blur(12px);
+    margin-bottom:20px;
+    letter-spacing:2px;
+    font-size:.9rem;
+}
+
+.hero-content h1{
+    font-size:4.5rem;
+    font-weight:800;
+    line-height:1.1;
+    margin-bottom:25px;
+}
+
+.hero-content p{
+    font-size:1.2rem;
+    line-height:1.8;
+    margin-bottom:35px;
+    opacity:.95;
+}
+
+.hero-buttons{
+    display:flex;
+    gap:20px;
+}
+
+.hero-buttons .btn{
+    padding:15px 35px;
+    border-radius:var(--radius-pill);
+    font-weight:600;
+}
+
+/* Flechas y bolitas de navegación del slider (Swiper) */
+.swiper-button-next,
+.swiper-button-prev{
+    color:white;
+}
+
+.swiper-pagination-bullet{
+    background:white;
+    opacity:.5;
+}
+
+.swiper-pagination-bullet-active{
+    opacity:1;
+    width:25px;
+    border-radius:20px;
+}
+
+/*==================================================
+    4. CATEGORÍAS (Hombre / Mujer / Accesorios)
+===================================================*/
+
+.category-card{
+    position:relative;
+    overflow:hidden;
+    border-radius:20px;
+    cursor:pointer;
+    box-shadow:var(--shadow-sm);
+}
+
+.category-card img{
+    height:420px;
+    object-fit:cover;
+    transition:.6s;
+}
+
+.category-card:hover img{
+    transform:scale(1.1);
+}
+
+.overlay{
+    position:absolute;
+    inset:0;
+    background:rgba(0,0,0,.45);
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    opacity:0;
+    transition:.4s;
+}
+
+.category-card:hover .overlay{
+    opacity:1;
+}
+
+.overlay h4{
+    color:white;
+    font-size:2rem;
+    margin-bottom:15px;
+}
+
+.overlay .btn{
+    border-radius:var(--radius-pill);
+    padding:10px 25px;
+}
+
+/*==================================================
+    5. TÍTULOS DE SECCIÓN (encabezan cada bloque)
+===================================================*/
+
+.section-title h2{
+    font-size:2.5rem;
+    font-weight:700;
+    margin-bottom:10px;
+}
+
+.section-title p{
+    color:var(--gray);
+}
+
+/*==================================================
+    6. TARJETA DE PRODUCTO
+    (index, catálogo y favoritos comparten esta misma
+    tarjeta, generada por cargarSeccion() en app.js)
+===================================================*/
+
+.producto-card{
+    position:relative;
+    background:#fff;
+    border-radius:var(--radius);
+    overflow:hidden;
+    box-shadow:var(--shadow-sm);
+    transition:.4s;
+    height:100%;
+}
+
+.producto-card:hover{
+    transform:translateY(-10px);
+    box-shadow:var(--shadow-lg);
+}
+
+.producto-img{
+    position:relative;
+    overflow:hidden;
+    height:350px;
+    background:#f8f8f8;
+}
+
+/* Todas las fotos del color elegido quedan apiladas una encima de otra
+(mismo cuadro, position:absolute). Solo la que tiene la clase ".activa"
+se ve (opacity:1); el resto queda invisible pero ya cargada, lista para
+aparecer con un fundido suave cuando app.js le mueva la clase ".activa"
+de una foto a la siguiente (ciclo automático mientras el mouse está
+encima). Todo el fundido es transición de CSS, sin parpadeos. */
+.producto-img img{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    opacity:0;
+    transition:opacity .5s ease, transform .6s;
+}
+
+.producto-img img.activa{
+    opacity:1;
+}
+
+.producto-card:hover img.activa{
+    transform:scale(1.08);
+}
+
+/* Degradado oscuro decorativo que aparece detrás de los botones al hacer
+hover. pointer-events:none es clave: sin eso, este overlay (que se pinta
+ENCIMA de los botones) se roba los clics de "compartir"/favorito. */
+.producto-img::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:linear-gradient(to top, rgba(0,0,0,.35), transparent);
+    opacity:0;
+    transition:.4s;
+    pointer-events:none;
+}
+
+.producto-card:hover .producto-img::after{
+    opacity:1;
+}
+
+/*======== Medallas (oferta / nuevo) ========*/
+/* Delimitadas a .producto-img para no afectar otros ".badge" del sitio
+(por ejemplo, las etiquetas de "Editó"/"Eliminó" y método de pago del
+panel de superusuario, que deben comportarse como badges normales de
+Bootstrap, no quedar sacadas de su lugar con position:absolute). */
+
+.producto-img .badge{
+    position:absolute;
+    padding:8px 15px;
+    border-radius:var(--radius-pill);
+    font-size:.75rem;
+    font-weight:600;
+    z-index:20;
+}
+
+.producto-img .badge.oferta{
+    top:15px;
+    left:15px;
+    background:var(--danger);
+    color:white;
+}
+
+.producto-img .badge.nuevo{
+    top:55px;
+    left:15px;
+    background:var(--success);
+    color:white;
+}
+
+/*======== Botón de favorito (corazón) ========*/
+
+.favorito{
+    position:absolute;
+    top:15px;
+    right:15px;
+    width:45px;
+    height:45px;
+    border:none;
+    border-radius:50%;
+    background:white;
+    box-shadow:var(--shadow-sm);
+    cursor:pointer;
+    transition:.3s;
+    z-index:30;
+}
+
+.favorito:hover{
+    background:var(--primary);
+    color:white;
+    transform:scale(1.1);
+}
+
+/* El botón de favorito dentro de producto.html (fuera de una tarjeta) usa
+la misma clase .favorito para compartir el JS y el estilo "activo" (corazón
+rojo/lleno), pero ahí debe comportarse como un botón normal del formulario,
+no como el ícono flotante y absoluto de las tarjetas. */
+.favorito.favorito-detalle{
+    position:static;
+    width:auto;
+    height:auto;
+    top:auto;
+    right:auto;
+    z-index:auto;
+    border-radius:var(--radius-pill);
+}
+
+.favorito.favorito-detalle:hover{
+    transform:none;
+}
+
+/*======== Botón "compartir" que aparece al hacer hover ========*/
+
+.botones-hover{
+    position:absolute;
+    left:50%;
+    bottom:-80px;
+    transform:translateX(-50%);
+    display:flex;
+    gap:10px;
+    transition:.45s;
+    z-index:25;
+}
+
+.producto-card:hover .botones-hover{
+    bottom:20px;
+}
+
+/* En pantallas táctiles no existe el estado ":hover" -- sin esto, el
+botón de compartir nunca se llega a ver en celular, porque depende
+completamente del hover para aparecer. */
+@media (hover:none){
+    .botones-hover{
+        bottom:20px;
+    }
+}
+
+.btn-card{
+    width:50px;
+    height:50px;
+    border:none;
+    border-radius:50%;
+    background:white;
+    box-shadow:var(--shadow-sm);
+    transition:.3s;
+    position:relative;
+    z-index:1;
+}
+
+.btn-card:hover{
+    background:var(--primary);
+    color:white;
+}
+
+/*======== Información (nombre, precio, colores, botón) ========*/
+
+.producto-info{
+    padding:22px;
+}
+
+.producto-info small{
+    color:#888;
+    text-transform:uppercase;
+    letter-spacing:1px;
+}
+
+.producto-info h5{
+    margin-top:8px;
+    font-weight:600;
+    font-size:1.1rem;
+    min-height:50px;
+}
+
+.estrellas{
+    color:#FFC107;
+    margin:12px 0;
+    font-size:.95rem;
+}
+
+.precios{
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+.precioAnterior{
+    color:#999;
+    text-decoration:line-through;
+}
+
+.precio{
+    font-size:1.35rem;
+    font-weight:700;
+    color:var(--primary);
+}
+
+.colores-producto{
+    display:flex;
+    gap:10px;
+    margin:18px 0;
+}
+
+.color-item{
+    width:22px;
+    height:22px;
+    border-radius:50%;
+    border:2px solid #ddd;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.color-item:hover{
+    transform:scale(1.2);
+    border-color:var(--primary);
+}
+
+.color-item.seleccionado{
+    outline:2px solid var(--primary);
+    outline-offset:2px;
+    border-color:var(--primary);
+}
+
+/* Botón "Ver Producto". .botones lo centra en un flex row (preparado por
+si en el futuro se agrega otro botón al lado); .btn ya trae su tamaño
+final, así que ambas reglas conviven sin pisarse. */
+.botones{
+    display:flex;
+    justify-content:space-between;
+    margin-top:20px;
+    gap:10px;
+}
+
+.botones .btn{
+    flex:1;
+    width:100%;
+    padding:12px;
+    border-radius:40px;
+}
+
+/*==================================================
+    7. BENEFICIOS (envíos, calidad, devoluciones...)
+===================================================*/
+
+.benefits{
+    background:#fafafa;
+    padding:70px 0;
+}
+
+.benefit-card{
+    background:white;
+    padding:35px 25px;
+    border-radius:20px;
+    transition:.35s;
+    box-shadow:0 5px 20px rgba(0,0,0,.06);
+    height:100%;
+}
+
+.benefit-card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 20px 40px rgba(0,0,0,.10);
+}
+
+.benefit-card i{
+    font-size:3rem;
+    margin-bottom:20px;
+    color:var(--primary);
+}
+
+.benefit-card h5{
+    font-weight:700;
+    margin-bottom:12px;
+}
+
+.benefit-card p{
+    color:var(--gray);
+    font-size:.95rem;
+}
+
+/*==================================================
+    8. BANNER PROMOCIONAL
+===================================================*/
+
+.promo-banner{
+    padding:100px 0;
+    background:#f8f9fa;
+}
+
+.promo-banner h2{
+    font-size:3rem;
+    font-weight:800;
+    margin:20px 0;
+}
+
+.promo-banner h2 span{
+    color:var(--accent);
+}
+
+.promo-subtitle{
+    letter-spacing:2px;
+    font-weight:600;
+    color:var(--gray);
+}
+
+.promo-banner p{
+    font-size:1.1rem;
+    color:var(--text-light);
+    margin-bottom:30px;
+    line-height:1.8;
+}
+
+.promo-banner img{
+    max-height:500px;
+    transition:.5s;
+}
+
+.promo-banner img:hover{
+    transform:scale(1.05);
+}
+
+/*==================================================
+    9. CONTADORES (años, clientes, productos...)
+===================================================*/
+
+.counter-section{
+    padding:80px 0;
+    background:var(--primary);
+    color:white;
+}
+
+.counter-box h2{
+    font-size:3rem;
+    font-weight:800;
+    margin-bottom:10px;
+}
+
+.counter-box p{
+    opacity:.8;
+    letter-spacing:1px;
+}
+
+/*==================================================
+    10. TESTIMONIOS
+===================================================*/
+
+.testimonios{
+    padding:100px 0;
+    background:white;
+}
+
+.testimonio-card{
+    padding:40px;
+    border-radius:20px;
+    background:#fff;
+    box-shadow:0 10px 30px rgba(0,0,0,.08);
+    text-align:center;
+    transition:.4s;
+    height:100%;
+}
+
+.testimonio-card:hover{
+    transform:translateY(-10px);
+}
+
+.testimonio-card img{
+    width:90px;
+    height:90px;
+    border-radius:50%;
+    object-fit:cover;
+    margin:auto;
+    margin-bottom:20px;
+}
+
+.testimonio-card h5{
+    font-weight:700;
+    margin-bottom:10px;
+}
+
+.testimonio-card p{
+    color:var(--text-light);
+    line-height:1.8;
+}
+
+/*==================================================
+    11. NEWSLETTER
+===================================================*/
+
+.newsletter{
+    padding:100px 0;
+    background:var(--primary);
+    color:white;
+}
+
+.newsletter-box{
+    text-align:center;
+}
+
+.newsletter h2{
+    font-size:3rem;
+    font-weight:700;
+    margin-bottom:20px;
+}
+
+.newsletter p{
+    opacity:.8;
+    margin-bottom:35px;
+}
+
+.newsletter input{
+    height:60px;
+}
+
+.newsletter button{
+    padding:0 35px;
+}
+
+/*==================================================
+    12. FOOTER
+===================================================*/
+
+.footer{
+    background:var(--primary);
+    color:#ddd;
+    padding:90px 0 30px;
+}
+
+.footer-logo{
+    color:white;
+    font-size:2rem;
+    font-weight:700;
+    margin-bottom:20px;
+}
+
+.footer h5{
+    color:white;
+    margin-bottom:20px;
+    font-weight:600;
+}
+
+.footer ul{
+    padding:0;
+}
+
+.footer ul li{
+    list-style:none;
+    margin-bottom:12px;
+}
+
+.footer a{
+    color:#bbb;
+    transition:.3s;
+}
+
+.footer a:hover{
+    color:white;
+    padding-left:5px;
+}
+
+.footer-social{
+    display:flex;
+    gap:15px;
+    margin-top:25px;
+}
+
+.footer-social a{
+    width:45px;
+    height:45px;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:#222;
+    font-size:1.2rem;
+}
+
+.footer-social a:hover{
+    background:var(--accent);
+    color:white;
+    transform:translateY(-5px);
+}
+
+.footer hr{
+    border-color:#333;
+    margin:40px 0;
+}
+
+.footer-bottom{
+    font-size:.95rem;
+}
+
+/*==================================================
+    13. BOTÓN FLOTANTE DE WHATSAPP
+===================================================*/
+
+.whatsapp{
+    position:fixed;
+    right:25px;
+    bottom:25px;
+    width:65px;
+    height:65px;
+    border-radius:50%;
+    background:#25D366;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:2rem;
+    color:white;
+    box-shadow:0 10px 30px rgba(0,0,0,.25);
+    z-index:9999;
+    transition:.3s;
+}
+
+.whatsapp:hover{
+    transform:scale(1.1);
+    color:white;
+}
+
+/*======== Botón flotante del carrito (reemplaza al de WhatsApp) ========*/
+
+.carrito-flotante{
+    position:fixed;
+    right:25px;
+    bottom:25px;
+    width:65px;
+    height:65px;
+    border-radius:50%;
+    background:var(--accent);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:1.7rem;
+    color:white;
+    box-shadow:0 10px 30px rgba(0,0,0,.25);
+    z-index:9999;
+    transition:.3s;
+    animation:ondaCarrito 2.8s ease-in-out infinite;
+}
+
+.carrito-flotante:hover{
+    transform:scale(1.1);
+    color:white;
+    animation-play-state:paused;
+}
+
+/* Ondas suaves hacia afuera, para que el botón se note sin ser
+demasiado llamativo (se pausan solas al pasar el mouse). */
+@keyframes ondaCarrito{
+    0%, 100%{
+        box-shadow:0 10px 30px rgba(0,0,0,.25), 0 0 0 0 rgba(200,155,60,.45);
+    }
+    50%{
+        box-shadow:0 10px 30px rgba(0,0,0,.25), 0 0 0 14px rgba(200,155,60,0);
+    }
+}
+
+.carrito-flotante span{
+    position:absolute;
+    top:-2px;
+    right:-2px;
+    width:24px;
+    height:24px;
+    background:var(--danger);
+    color:white;
+    font-size:.75rem;
+    font-weight:700;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border:2px solid white;
+}

@@ -1,0 +1,39 @@
+/*==================================================
+    JASYAM HN — animations.css
+    Animaciones puntuales que complementan a AOS
+    (que ya maneja los fade-in con data-aos en el HTML).
+    Cada regla de abajo dice EXACTAMENTE qué elemento
+    la dispara, para no dejar animaciones "fantasma".
+===================================================*/
+
+@keyframes fadeInUp{
+    from{ opacity:0; transform:translateY(25px); }
+    to{ opacity:1; transform:translateY(0); }
+}
+
+@keyframes fadeIn{
+    from{ opacity:0; }
+    to{ opacity:1; }
+}
+
+@keyframes pulse{
+    0%,100%{ transform:scale(1); }
+    50%{ transform:scale(1.08); }
+}
+
+/* Tarjetas de producto: entrada suave al cargarse dinámicamente
+(cargarSeccion() en app.js las va agregando al DOM). */
+.producto-card{
+    animation:fadeInUp .5s ease both;
+}
+
+/* Ícono de favorito: "pulso" al activarse (favoritos.js le agrega/quita
+la clase .activo al hacer clic en el corazón). */
+.favorito.activo i{
+    animation:pulse .35s ease;
+}
+
+/* Toast de confirmación al agregar algo al carrito (carrito.js). */
+.toast-carrito{
+    animation:fadeIn .3s ease;
+}

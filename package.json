@@ -1,0 +1,13 @@
+{
+  "name": "jasyamhn-store",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Jasyam HN — sitio estatico + panel admin (Vercel Functions + Postgres + Blob)",
+  "scripts": {
+    "migrar-productos": "node scripts/migrar-productos.js"
+  },
+  "dependencies": {
+    "@vercel/postgres": "^0.10.0",
+    "@vercel/blob": "^0.27.0"
+  }
+}

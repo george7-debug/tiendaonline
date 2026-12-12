@@ -1,0 +1,45 @@
+/*==================================================
+    JASYAM HN — VARIABLES GLOBALES
+    Un solo lugar para tocar colores, sombras, radios
+    y transiciones que se repiten en todo el sitio.
+===================================================*/
+
+:root{
+
+    /*======== Colores de marca ========*/
+    --primary:#111111;         /* negro de marca: botones, texto fuerte, fondos oscuros */
+    --secondary:#ffffff;
+    --accent:#C89B3C;          /* dorado: detalles y acentos (precios especiales, iconos) */
+
+    /*======== Colores neutros ========*/
+    --light:#f8f9fa;
+    --gray:#777777;            /* texto secundario / subtítulos */
+    --gray-light:#ececec;      /* bordes suaves, separadores */
+    --text:#222222;            /* texto principal del body */
+    --text-light:#666666;      /* texto secundario más oscuro que --gray */
+
+    /*======== Estado ========*/
+    --danger:#dc3545;
+    --success:#198754;
+
+    /*======== Bordes y radios ========*/
+    --radius:18px;              /* tarjetas y cajas (carrito, contacto, valores) */
+    --radius-pill:50px;         /* botones/badges totalmente redondeados */
+
+    /*======== Sombras ========*/
+    --shadow-sm:0 5px 15px rgba(0,0,0,.08);
+    --shadow-md:0 10px 25px rgba(0,0,0,.12);
+    --shadow-lg:0 20px 40px rgba(0,0,0,.18);
+
+    /*======== Transiciones ========*/
+    --transition:.35s ease;
+
+    /*======== Tipografía ========*/
+    --font:'Poppins',sans-serif;
+
+    /*======== Navbar ========*/
+    /* Valor de respaldo antes de que layout.js calcule la altura real
+       del navbar fijo. Evita el salto/espacio en blanco al cargar. */
+    --navbar-height:76px;
+
+}

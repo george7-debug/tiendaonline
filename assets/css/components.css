@@ -1,0 +1,559 @@
+/*==================================================
+    JASYAM HN — components.css
+    Piezas reutilizables de las páginas internas:
+    encabezados, carrito, contacto, 404, nosotros...
+    (Las tarjetas de producto y el hero viven en style.css)
+===================================================*/
+
+/*==================================================
+    ENCABEZADO DE PÁGINA INTERNA
+    (catálogo, contacto, nosotros, políticas, carrito)
+===================================================*/
+
+.catalogo-header,
+.page-header{
+    margin-top:var(--navbar-height);
+    padding:70px 0;
+    background:var(--primary);
+    color:#fff;
+    text-align:center;
+}
+
+.catalogo-header h1,
+.page-header h1{
+    font-size:2.6rem;
+    font-weight:800;
+    margin-bottom:10px;
+}
+
+.catalogo-header p,
+.page-header p{
+    color:#ccc;
+    margin:0;
+}
+
+/*==================================================
+    SEPARACIÓN DEL NAVBAR FIJO
+    (páginas sin encabezado de bloque, como producto.html)
+===================================================*/
+
+.pagina-con-navbar-fijo{
+    margin-top:var(--navbar-height);
+}
+
+/*==================================================
+    AVATAR DE INICIALES (testimonios)
+===================================================*/
+
+.avatar-cliente{
+    width:80px;
+    height:80px;
+    border-radius:50%;
+    background:var(--primary);
+    color:#fff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:700;
+    font-size:1.3rem;
+    margin:0 auto 20px;
+    letter-spacing:1px;
+}
+
+/*==================================================
+    FAVORITO ACTIVO (corazón lleno)
+===================================================*/
+
+.favorito i{
+    transition:var(--transition);
+}
+
+.favorito.activo{
+    background:var(--danger);
+    color:#fff;
+}
+
+.favorito.activo i::before{
+    content:"\f415"; /* bi-heart-fill */
+}
+
+/*==================================================
+    TOAST DE CONFIRMACIÓN (agregar al carrito)
+===================================================*/
+
+.toast-carrito{
+    position:fixed;
+    bottom:100px;
+    right:25px;
+    background:var(--primary);
+    color:#fff;
+    padding:16px 24px;
+    border-radius:12px;
+    box-shadow:var(--shadow-lg);
+    font-size:.95rem;
+    z-index:9999;
+    opacity:0;
+    transform:translateY(20px);
+    pointer-events:none;
+    transition:.35s ease;
+    max-width:300px;
+}
+
+.toast-carrito.mostrar{
+    opacity:1;
+    transform:translateY(0);
+}
+
+.toast-carrito i{
+    color:#4ade80;
+    margin-right:8px;
+}
+
+/*==================================================
+    NOTIFICACIONES COMPARTIDAS (toast + confirmación)
+    Usadas por admin.js, super.js, detalleproducto.js
+    en vez de alert()/confirm() del navegador.
+===================================================*/
+
+.toast-notificacion{
+    position:fixed;
+    bottom:30px;
+    right:25px;
+    background:var(--primary);
+    color:#fff;
+    padding:16px 24px;
+    border-radius:12px;
+    box-shadow:var(--shadow-lg);
+    font-size:.95rem;
+    z-index:10050;
+    opacity:0;
+    transform:translateY(20px);
+    pointer-events:none;
+    transition:.35s ease;
+    max-width:360px;
+}
+
+.toast-notificacion.mostrar{
+    opacity:1;
+    transform:translateY(0);
+}
+
+.toast-notificacion i{
+    margin-right:8px;
+}
+
+.toast-notificacion.exito{
+    background:#198754;
+}
+
+.toast-notificacion.error{
+    background:#dc3545;
+}
+
+.toast-notificacion.info{
+    background:var(--primary);
+}
+
+.modal-confirmacion{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.55);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    z-index:10060;
+    padding:20px;
+    opacity:0;
+    pointer-events:none;
+    transition:.2s ease;
+}
+
+.modal-confirmacion.mostrar{
+    opacity:1;
+    pointer-events:auto;
+}
+
+.modal-confirmacion-caja{
+    background:#fff;
+    border-radius:20px;
+    padding:35px 30px;
+    max-width:380px;
+    width:100%;
+    text-align:center;
+    box-shadow:var(--shadow-lg);
+    transform:scale(.9);
+    transition:.25s ease;
+}
+
+.modal-confirmacion.mostrar .modal-confirmacion-caja{
+    transform:scale(1);
+}
+
+/*==================================================
+    MODAL "SUSCRIBIRSE AL NEWSLETTER" (index.html)
+===================================================*/
+
+.modal-newsletter{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.55);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    z-index:10000;
+    padding:20px;
+    animation:fadeIn .25s ease;
+}
+
+.modal-newsletter.mostrar{
+    display:flex;
+}
+
+.modal-newsletter-caja{
+    position:relative;
+    background:#fff;
+    border-radius:20px;
+    padding:40px 35px;
+    text-align:center;
+    max-width:320px;
+    width:100%;
+    box-shadow:var(--shadow-lg);
+    animation:apareceModalNewsletter .35s ease;
+}
+
+@keyframes apareceModalNewsletter{
+    from{ opacity:0; transform:scale(.85); }
+    to{ opacity:1; transform:scale(1); }
+}
+
+.modal-newsletter-cerrar{
+    position:absolute;
+    top:14px;
+    right:14px;
+    border:none;
+    background:none;
+    color:var(--gray);
+    font-size:1rem;
+    line-height:1;
+    padding:4px;
+}
+
+.modal-newsletter-cerrar:hover{
+    color:var(--primary);
+}
+
+/* El círculo se dibuja primero, y cuando termina empieza la palomita
+-- el mismo patrón "success checkmark" que se ve en apps de pago. */
+.check-animado{
+    width:80px;
+    height:80px;
+    margin:0 auto;
+}
+
+.check-circulo{
+    stroke:var(--success);
+    stroke-width:2.5;
+    stroke-dasharray:151;
+    stroke-dashoffset:151;
+    animation:dibujarCirculoCheck .5s ease forwards;
+}
+
+.check-marca{
+    stroke:var(--success);
+    stroke-width:3.5;
+    stroke-linecap:round;
+    stroke-linejoin:round;
+    stroke-dasharray:30;
+    stroke-dashoffset:30;
+    animation:dibujarMarcaCheck .3s .5s ease forwards;
+}
+
+@keyframes dibujarCirculoCheck{
+    to{ stroke-dashoffset:0; }
+}
+
+@keyframes dibujarMarcaCheck{
+    to{ stroke-dashoffset:0; }
+}
+
+/*==================================================
+    PÁGINA CARRITO
+===================================================*/
+
+.carrito-item{
+    display:flex;
+    align-items:center;
+    gap:20px;
+    padding:20px;
+    background:#fff;
+    border-radius:var(--radius);
+    box-shadow:var(--shadow-sm);
+    margin-bottom:18px;
+}
+
+.carrito-item img{
+    width:100px;
+    height:100px;
+    object-fit:cover;
+    border-radius:14px;
+    flex-shrink:0;
+}
+
+.carrito-item-info{
+    flex:1;
+}
+
+.carrito-item-info h5{
+    font-weight:700;
+    margin-bottom:6px;
+}
+
+.carrito-item-info small{
+    color:var(--gray);
+    display:block;
+    margin-bottom:8px;
+}
+
+.carrito-cantidad{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.carrito-cantidad button{
+    width:32px;
+    height:32px;
+    border:1px solid var(--gray-light);
+    background:#fff;
+    border-radius:50%;
+    transition:var(--transition);
+}
+
+.carrito-cantidad button:hover{
+    background:var(--primary);
+    color:#fff;
+}
+
+.carrito-eliminar{
+    color:var(--danger);
+    background:none;
+    border:none;
+    font-size:1.2rem;
+    cursor:pointer;
+    transition:var(--transition);
+}
+
+.carrito-eliminar:hover{
+    transform:scale(1.15);
+}
+
+.carrito-resumen{
+    background:#fff;
+    border-radius:var(--radius);
+    box-shadow:var(--shadow-sm);
+    padding:30px;
+}
+
+.carrito-resumen h4{
+    font-weight:700;
+    margin-bottom:20px;
+}
+
+.carrito-resumen .linea{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:14px;
+    color:var(--text-light);
+}
+
+.carrito-resumen .total{
+    display:flex;
+    justify-content:space-between;
+    font-size:1.3rem;
+    font-weight:800;
+    color:var(--primary);
+    padding-top:14px;
+    border-top:1px solid var(--gray-light);
+    margin-top:14px;
+}
+
+/*======== Método de pago (carrito.html) ========*/
+
+.metodos-pago{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+    margin-bottom:15px;
+}
+
+.metodo-pago-opcion{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    border:1px solid var(--gray-light);
+    border-radius:12px;
+    padding:12px 15px;
+    cursor:pointer;
+    transition:var(--transition);
+}
+
+.metodo-pago-opcion:hover{
+    border-color:var(--primary);
+}
+
+.metodo-pago-opcion.seleccionado{
+    border-color:var(--primary);
+    background:#f8f8f8;
+}
+
+.metodo-pago-opcion input{
+    margin:0;
+}
+
+.metodo-pago-opcion i{
+    font-size:1.3rem;
+    width:24px;
+    text-align:center;
+    color:var(--primary);
+}
+
+.metodo-pago-opcion strong{
+    font-size:.95rem;
+}
+
+/* La opción de WhatsApp queda visualmente como secundaria/opcional -- es
+la petición explícita: transferencia y PayPal son las principales. */
+.metodo-pago-secundario{
+    opacity:.7;
+}
+
+.metodo-pago-secundario:hover{
+    opacity:1;
+}
+
+.datos-pago{
+    background:#f8f9fa;
+    border-radius:12px;
+    padding:16px;
+    margin-top:5px;
+}
+
+.datos-pago p{
+    margin-bottom:6px;
+    font-size:.92rem;
+}
+
+/*==================================================
+    ESTADO VACÍO GENERAL
+    (carrito vacío, favoritos vacíos, catálogo sin
+    resultados...)
+===================================================*/
+
+.estado-vacio{
+    text-align:center;
+    padding:80px 20px;
+    color:var(--gray);
+}
+
+.estado-vacio i{
+    font-size:3.5rem;
+    margin-bottom:15px;
+    color:var(--gray-light);
+}
+
+/*==================================================
+    FORMULARIO DE CONTACTO
+===================================================*/
+
+.form-contacto label{
+    font-weight:600;
+    margin-bottom:8px;
+}
+
+.form-contacto .form-control{
+    padding:14px 18px;
+    border-radius:12px;
+    border:1px solid var(--gray-light);
+    margin-bottom:20px;
+}
+
+.form-contacto .form-control:focus{
+    box-shadow:none;
+    border-color:var(--primary);
+}
+
+.info-contacto-card{
+    background:#fff;
+    border-radius:var(--radius);
+    box-shadow:var(--shadow-sm);
+    padding:30px;
+    text-align:center;
+    height:100%;
+    transition:var(--transition);
+}
+
+.info-contacto-card:hover{
+    transform:translateY(-8px);
+    box-shadow:var(--shadow-md);
+}
+
+.info-contacto-card i{
+    font-size:2.2rem;
+    color:var(--accent);
+    margin-bottom:15px;
+}
+
+/*==================================================
+    PÁGINA 404
+===================================================*/
+
+.pagina-404{
+    min-height:80vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:60px 20px;
+}
+
+.pagina-404 h1{
+    font-size:8rem;
+    font-weight:800;
+    color:var(--primary);
+    line-height:1;
+}
+
+.pagina-404 h1 span{
+    color:var(--accent);
+}
+
+.pagina-404 p{
+    color:var(--gray);
+    font-size:1.1rem;
+    margin:20px 0 30px;
+}
+
+/*==================================================
+    NOSOTROS (tarjetas de valores de la marca)
+===================================================*/
+
+.valor-card{
+    text-align:center;
+    padding:35px 25px;
+    background:#fff;
+    border-radius:var(--radius);
+    box-shadow:var(--shadow-sm);
+    height:100%;
+    transition:var(--transition);
+}
+
+.valor-card:hover{
+    transform:translateY(-8px);
+    box-shadow:var(--shadow-md);
+}
+
+.valor-card i{
+    font-size:2.4rem;
+    color:var(--accent);
+    margin-bottom:18px;
+}

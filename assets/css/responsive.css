@@ -1,0 +1,355 @@
+/*==================================================
+    JASYAM HN — responsive.css
+    Ajustes por tamaño de pantalla. La altura del navbar
+    (--navbar-height) la sigue calculando layout.js en
+    cada breakpoint, así que aquí no hace falta tocarla.
+===================================================*/
+
+/*==================== TABLETS (<= 991px) ====================*/
+@media (max-width:991px){
+
+    /*======== Hero ========*/
+    .hero .swiper{
+        height:75vh;
+    }
+
+    .hero-content{
+        max-width:100%;
+        padding:0 15px;
+    }
+
+    .hero-content h1{
+        font-size:3rem;
+    }
+
+    .hero-content p{
+        font-size:1.05rem;
+    }
+
+    .hero-buttons{
+        flex-wrap:wrap;
+        gap:12px;
+    }
+
+    /*======== Secciones y títulos ========*/
+    section{
+        padding:60px 0;
+    }
+
+    .section-title h2{
+        font-size:2rem;
+    }
+
+    /*======== Banner promocional ========*/
+    .promo-banner{
+        padding:60px 0;
+        text-align:center;
+    }
+
+    .promo-banner h2{
+        font-size:2.2rem;
+    }
+
+    .promo-banner img{
+        margin-top:30px;
+        max-height:350px;
+    }
+
+    /*======== Navbar colapsado (menú hamburguesa) ========*/
+    .navbar-collapse{
+        padding:20px 0;
+    }
+
+    .navbar-nav{
+        margin-bottom:15px;
+    }
+
+    .nav-link{
+        margin-left:0;
+        padding:10px 0;
+    }
+
+    .buscador{
+        width:100%;
+        margin-bottom:15px;
+    }
+
+    .iconos-navbar{
+        margin-left:0;
+        justify-content:center;
+    }
+
+    /*======== Top bar ========*/
+    .top-bar .col-lg-6:first-child{
+        text-align:center;
+        margin-bottom:5px;
+    }
+
+    .top-bar .row{
+        text-align:center;
+    }
+
+    .top-bar .text-end{
+        text-align:center !important;
+    }
+
+}
+
+/*==================== MÓVILES GRANDES (<= 767px) ====================*/
+@media (max-width:767px){
+
+    /*======== Hero ========*/
+    .hero .swiper{
+        height:70vh;
+    }
+
+    .hero-content h1{
+        font-size:2.3rem;
+    }
+
+    .hero-subtitle{
+        font-size:.75rem;
+        padding:6px 14px;
+    }
+
+    /*======== Categorías y tarjetas de producto ========*/
+    .category-card img{
+        height:280px;
+    }
+
+    /* Tarjetas de producto en modo compacto (estilo "cuadritos" tipo
+    Temu): 2 por fila, foto más baja, texto e íconos más chicos, para que
+    quepan varios sin sentirse gigantes ni con tanto espacio vacío. */
+    .container .row.g-4{
+        --bs-gutter-x:10px;
+    }
+
+    .producto-card{
+        border-radius:14px;
+    }
+
+    .producto-img{
+        height:170px;
+    }
+
+    .producto-info{
+        padding:10px 12px 14px;
+    }
+
+    .producto-info small{
+        font-size:.65rem;
+        letter-spacing:.5px;
+    }
+
+    .producto-info h5{
+        font-size:.85rem;
+        margin-top:2px;
+        min-height:36px;
+        line-height:1.25;
+    }
+
+    .estrellas{
+        font-size:.7rem;
+        margin:6px 0;
+    }
+
+    .precios{
+        gap:6px;
+        flex-wrap:wrap;
+    }
+
+    .precio{
+        font-size:1rem;
+    }
+
+    .precioAnterior{
+        font-size:.75rem;
+    }
+
+    .colores-producto{
+        gap:6px;
+        margin:10px 0;
+    }
+
+    .color-item{
+        width:16px;
+        height:16px;
+    }
+
+    .botones{
+        margin-top:10px;
+    }
+
+    .botones .btn{
+        padding:8px;
+        font-size:.8rem;
+    }
+
+    /* Medallas (Oferta/Nuevo) y botones flotantes (favorito, compartir)
+    también se achican para no verse desproporcionados sobre una foto
+    más chica. */
+    .producto-img .badge{
+        padding:5px 10px;
+        font-size:.65rem;
+    }
+
+    .producto-img .badge.nuevo{
+        top:42px;
+    }
+
+    .favorito{
+        width:34px;
+        height:34px;
+        font-size:.9rem;
+    }
+
+    .btn-card{
+        width:34px;
+        height:34px;
+        font-size:.9rem;
+    }
+
+    /*======== Contadores y testimonios ========*/
+    .counter-box h2{
+        font-size:2.2rem;
+    }
+
+    .testimonio-card{
+        padding:28px;
+    }
+
+    /*======== Newsletter ========*/
+    .newsletter h2{
+        font-size:2rem;
+    }
+
+    .newsletter .input-group{
+        flex-direction:column;
+        gap:10px;
+    }
+
+    .newsletter .form-control,
+    .newsletter button{
+        border-radius:12px !important;
+        width:100%;
+    }
+
+    /*======== Footer (compacto: grilla 2x2 en vez de 4 filas apiladas) ========*/
+    .footer{
+        text-align:center;
+        padding:45px 0 20px;
+    }
+
+    .footer .row.gy-5{
+        row-gap:28px !important;
+    }
+
+    .footer .row.gy-5 > [class*="col-"]{
+        flex:0 0 50%;
+        max-width:50%;
+    }
+
+    .footer-logo{
+        font-size:1.4rem;
+        margin-bottom:8px;
+    }
+
+    .footer p{
+        font-size:.82rem;
+    }
+
+    .footer h5{
+        font-size:.9rem;
+        margin-bottom:10px;
+    }
+
+    .footer ul li{
+        margin-bottom:6px;
+        font-size:.82rem;
+    }
+
+    .footer-social{
+        justify-content:center;
+        gap:8px;
+        margin-top:15px;
+    }
+
+    .footer-social a{
+        width:34px;
+        height:34px;
+        font-size:.9rem;
+    }
+
+    .footer hr{
+        margin:22px 0;
+    }
+
+    .footer-bottom{
+        font-size:.8rem;
+    }
+
+    .footer-bottom .col-md-6{
+        text-align:center !important;
+        margin-bottom:10px;
+    }
+
+    /*======== WhatsApp y toast ========*/
+    .whatsapp{
+        width:55px;
+        height:55px;
+        font-size:1.6rem;
+        right:15px;
+        bottom:15px;
+    }
+
+    .toast-carrito{
+        left:15px;
+        right:15px;
+        bottom:85px;
+        max-width:none;
+    }
+
+    /*======== Carrito ========*/
+    .carrito-item{
+        flex-wrap:wrap;
+    }
+
+    .carrito-item img{
+        width:80px;
+        height:80px;
+    }
+
+    /*======== 404 ========*/
+    .pagina-404 h1{
+        font-size:5rem;
+    }
+
+}
+
+/*==================== MÓVILES PEQUEÑOS (<= 480px) ====================*/
+@media (max-width:480px){
+
+    .hero-content h1{
+        font-size:1.9rem;
+    }
+
+    .hero-buttons .btn{
+        width:100%;
+        text-align:center;
+        padding:13px 20px;
+    }
+
+    .section-title h2{
+        font-size:1.6rem;
+    }
+
+    .producto-info h5{
+        font-size:1rem;
+        min-height:auto;
+    }
+
+    .carrito-resumen{
+        margin-top:25px;
+    }
+
+}

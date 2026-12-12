@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Panel superusuario | Jasyam HN</title>
+
+    <link rel="icon" href="assets/img/logos/shopping-bag.png?v=2">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="assets/css/variables.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/components.css">
+    <link rel="stylesheet" href="assets/css/admin.css">
+
+</head>
+<body>
+
+    <!-- Se oculta todo hasta confirmar que la sesión es de superusuario. -->
+    <div id="cargandoSesion" class="admin-cargando">
+        <div class="spinner-border text-dark"></div>
+    </div>
+
+    <div id="appSuper" style="display:none;">
+
+        <!-- Solo se ve al imprimir (@media print) o al descargar PDF -- en
+        pantalla normal el logo/nombre ya está en la barra superior. -->
+        <div class="encabezado-impresion">
+            <img src="assets/img/logos/shopping-bag.png?v=2" width="30" height="30" alt="">
+            <strong>Jasyam HN</strong>
+        </div>
+
+        <nav class="admin-topbar">
+            <div class="d-flex align-items-center gap-2">
+                <img src="assets/img/logos/shopping-bag.png?v=2" width="32" height="32" alt="">
+                <strong>Jasyam HN</strong>
+                <span class="text-muted">/ Panel superusuario</span>
+            </div>
+            <div class="d-flex align-items-center gap-3">
+                <button class="btn btn-sm btn-outline-dark no-imprimir" id="btnRepararBD" title="Vuelve a crear/actualizar las tablas de la base de datos. Útil si algo se agregó a producción sin pasar por aquí.">
+                    <i class="bi bi-arrow-repeat"></i> Actualizar base de datos
+                </button>
+                <a href="admin.html" class="btn btn-sm btn-outline-dark">
+                    <i class="bi bi-box-seam"></i> Panel de productos
+                </a>
+                <a href="index.html" class="btn btn-sm btn-outline-dark">
+                    <i class="bi bi-box-arrow-up-right"></i> Ver tienda
+                </a>
+                <button class="btn btn-sm btn-dark" id="btnCerrarSesion">
+                    Cerrar sesión
+                </button>
+            </div>
+        </nav>
+
+        <div class="container py-4">
+
+            <ul class="nav nav-tabs mb-4" role="tablist">
+                <li class="nav-item">
+                    <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#tabActividad" type="button">
+                        <i class="bi bi-clock-history"></i> Actividad
+                    </button>
+                </li>
+                <li class="nav-item">
+                    <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tabPedidos" type="button">
+                        <i class="bi bi-bag-check"></i> Pedidos
+                    </button>
+                </li>
+                <li class="nav-item">
+                    <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tabSuscriptores" type="button">
+                        <i class="bi bi-envelope"></i> Suscriptores
+                    </button>
+                </li>
+                <li class="nav-item">
+                    <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tabVisitas" type="button">
+                        <i class="bi bi-graph-up"></i> Visitas
+                    </button>
+                </li>
+            </ul>
+
+            <div class="tab-content">
+
+                <!-- ===================== ACTIVIDAD (BITÁCORA) ===================== -->
+                <div class="tab-pane fade show active" id="tabActividad">
+
+                    <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+                        <div>
+                            <h2 class="mb-0">Actividad reciente</h2>
+                            <p class="text-muted mb-0">Qué agregó, editó o borró cada rol, y cuándo.</p>
+                        </div>
+                        <div class="d-flex gap-2 no-imprimir">
+                            <button class="btn btn-sm btn-outline-dark" id="btnDescargarActividad">
+                                <i class="bi bi-download"></i> Descargar CSV
+                            </button>
+                            <button class="btn btn-sm btn-outline-dark" id="btnImprimirActividad">
+                                <i class="bi bi-printer"></i> Imprimir / PDF
+                            </button>
+                            <button class="btn btn-sm btn-outline-danger" id="btnBorrarActividad">
+                                <i class="bi bi-trash"></i> Borrar historial
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="alertaActividad" class="alert alert-danger" style="display:none;"></div>
+
+                    <div class="table-responsive">
+                        <table class="table align-middle admin-tabla">
+                            <thead>
+                                <tr>
+                                    <th>Fecha</th>
+                                    <th>Rol</th>
+                                    <th>Acción</th>
+                                    <th>Producto</th>
+                                    <th>Detalles</th>
+                                </tr>
+                            </thead>
+                            <tbody id="cuerpoTablaActividad"></tbody>
+                        </table>
+                    </div>
+
+                    <div id="actividadVacia" class="estado-vacio" style="display:none;">
+                        <i class="bi bi-clock-history"></i>
+                        <h3>Todavía no hay actividad registrada</h3>
+                        <p class="text-muted">Aquí va a aparecer cada vez que se cree, edite o borre un producto.</p>
+                    </div>
+
+                </div>
+
+                <!-- ===================== PEDIDOS ===================== -->
+                <div class="tab-pane fade" id="tabPedidos">
+
+                    <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+                        <div>
+                            <h2 class="mb-0">Pedidos</h2>
+                            <p class="text-muted mb-0" id="resumenPedidos"></p>
+                        </div>
+                        <div class="d-flex gap-2 no-imprimir">
+                            <button class="btn btn-sm btn-outline-dark" id="btnDescargarPedidos">
+                                <i class="bi bi-download"></i> Descargar CSV
+                            </button>
+                            <button class="btn btn-sm btn-outline-dark" id="btnImprimirPedidos">
+                                <i class="bi bi-printer"></i> Imprimir / PDF
+                            </button>
+                            <button class="btn btn-sm btn-outline-danger" id="btnBorrarPedidos">
+                                <i class="bi bi-trash"></i> Borrar historial
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="alertaPedidos" class="alert alert-danger" style="display:none;"></div>
+
+                    <div id="listaPedidos"></div>
+
+                    <div id="pedidosVacios" class="estado-vacio" style="display:none;">
+                        <i class="bi bi-bag"></i>
+                        <h3>Todavía no hay pedidos registrados</h3>
+                        <p class="text-muted">Se registra uno cada vez que alguien le da a "Finalizar pedido por WhatsApp" en el carrito.</p>
+                    </div>
+
+                </div>
+
+                <!-- ===================== SUSCRIPTORES (newsletter) ===================== -->
+                <div class="tab-pane fade" id="tabSuscriptores">
+
+                    <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+                        <div>
+                            <h2 class="mb-0">Suscriptores</h2>
+                            <p class="text-muted mb-0" id="resumenSuscriptores">Correos guardados desde "Recibe nuestras promociones" en el inicio.</p>
+                        </div>
+                        <div class="d-flex gap-2 no-imprimir">
+                            <button class="btn btn-sm btn-outline-dark" id="btnDescargarSuscriptores">
+                                <i class="bi bi-download"></i> Descargar CSV
+                            </button>
+                            <button class="btn btn-sm btn-outline-dark" id="btnImprimirSuscriptores">
+                                <i class="bi bi-printer"></i> Imprimir / PDF
+                            </button>
+                            <button class="btn btn-sm btn-outline-danger" id="btnBorrarSuscriptores">
+                                <i class="bi bi-trash"></i> Borrar historial
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="alertaSuscriptores" class="alert alert-danger" style="display:none;"></div>
+
+                    <div class="table-responsive">
+                        <table class="table align-middle admin-tabla">
+                            <thead>
+                                <tr>
+                                    <th>Correo</th>
+                                    <th>Suscrito desde</th>
+                                </tr>
+                            </thead>
+                            <tbody id="cuerpoTablaSuscriptores"></tbody>
+                        </table>
+                    </div>
+
+                    <div id="suscriptoresVacios" class="estado-vacio" style="display:none;">
+                        <i class="bi bi-envelope"></i>
+                        <h3>Todavía no hay suscriptores</h3>
+                        <p class="text-muted">Se registran solos cuando alguien deja su correo en la página de inicio.</p>
+                    </div>
+
+                </div>
+
+                <!-- ===================== VISITAS (Vercel Web Analytics) ===================== -->
+                <div class="tab-pane fade" id="tabVisitas">
+
+                    <div class="mb-3">
+                        <h2 class="mb-0">Visitas</h2>
+                        <p class="text-muted mb-0" id="resumenVisitas">Últimos 30 días, según Vercel Web Analytics.</p>
+                    </div>
+
+                    <div id="alertaVisitas" class="alert alert-danger" style="display:none;"></div>
+
+                    <div class="row g-3 mb-4" id="tarjetasVisitas" style="display:none;">
+                        <div class="col-md-4">
+                            <div class="admin-card text-center">
+                                <p class="text-muted mb-1">Visitantes</p>
+                                <h2 class="mb-0" id="totalVisitantes">—</h2>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="admin-card text-center">
+                                <p class="text-muted mb-1">Páginas vistas</p>
+                                <h2 class="mb-0" id="totalPaginasVistas">—</h2>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="admin-card text-center">
+                                <p class="text-muted mb-1">Promedio por visitante</p>
+                                <h2 class="mb-0" id="promedioVisitas">—</h2>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row g-4">
+
+                        <div class="col-lg-6">
+                            <h5 class="mb-3">Páginas más vistas</h5>
+                            <div class="table-responsive">
+                                <table class="table align-middle admin-tabla">
+                                    <thead>
+                                        <tr><th>Página</th><th>Visitantes</th></tr>
+                                    </thead>
+                                    <tbody id="cuerpoTablaPaginasVisitas"></tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-6">
+                            <h5 class="mb-3">De dónde vienen</h5>
+                            <div class="table-responsive">
+                                <table class="table align-middle admin-tabla">
+                                    <thead>
+                                        <tr><th>Origen</th><th>Visitantes</th></tr>
+                                    </thead>
+                                    <tbody id="cuerpoTablaReferrers"></tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-6">
+                            <h5 class="mb-3">Países</h5>
+                            <div class="table-responsive">
+                                <table class="table align-middle admin-tabla">
+                                    <thead>
+                                        <tr><th>País</th><th>Visitantes</th></tr>
+                                    </thead>
+                                    <tbody id="cuerpoTablaPaises"></tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-6">
+                            <h5 class="mb-3">Dispositivos</h5>
+                            <div class="table-responsive">
+                                <table class="table align-middle admin-tabla">
+                                    <thead>
+                                        <tr><th>Dispositivo</th><th>Visitantes</th></tr>
+                                    </thead>
+                                    <tbody id="cuerpoTablaDispositivos"></tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-6">
+                            <h5 class="mb-3">Navegadores</h5>
+                            <div class="table-responsive">
+                                <table class="table align-middle admin-tabla">
+                                    <thead>
+                                        <tr><th>Navegador</th><th>Visitantes</th></tr>
+                                    </thead>
+                                    <tbody id="cuerpoTablaNavegadores"></tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-6">
+                            <h5 class="mb-3">Sistemas operativos</h5>
+                            <div class="table-responsive">
+                                <table class="table align-middle admin-tabla">
+                                    <thead>
+                                        <tr><th>Sistema</th><th>Visitantes</th></tr>
+                                    </thead>
+                                    <tbody id="cuerpoTablaSistemas"></tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/inactividad.js"></script>
+    <script src="assets/js/sonidos.js"></script>
+    <script src="assets/js/notificaciones.js"></script>
+    <script src="assets/js/super.js"></script>
+
+</body>
+</html>

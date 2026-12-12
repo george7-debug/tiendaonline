@@ -1,0 +1,281 @@
+/*==================================================
+    JASYAM HN — admin.css
+    Estilos exclusivos del panel de administración
+    (admin.html). No lo carga ninguna página pública.
+===================================================*/
+
+body{
+    background:#f5f5f7;
+}
+
+/*======== Pantalla de carga mientras se confirma la sesión ========*/
+
+.admin-cargando{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+/*======== Barra superior ========*/
+
+.admin-topbar{
+    background:#fff;
+    border-bottom:1px solid var(--gray-light);
+    padding:14px 25px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    position:sticky;
+    top:0;
+    z-index:100;
+}
+
+/* Mismo problema que en el navbar público: el reset global
+"img{width:100%;display:block}" estira el logo a su tamaño real y lo
+manda a su propia línea. Aquí se corrige igual, fijando su tamaño. */
+.admin-topbar img{
+    width:32px;
+    height:32px;
+    object-fit:contain;
+    display:block;
+}
+
+/*======== Tabla de productos ========*/
+
+.admin-tabla{
+    background:#fff;
+    border-radius:var(--radius);
+    overflow:hidden;
+    box-shadow:var(--shadow-sm);
+}
+
+.admin-tabla thead{
+    background:var(--primary);
+    color:#fff;
+}
+
+.admin-tabla img{
+    width:55px;
+    height:55px;
+    object-fit:cover;
+    border-radius:10px;
+}
+
+.admin-tabla .badge{
+    font-size:.7rem;
+    margin-right:4px;
+}
+
+/*======== Tarjetas del formulario ========*/
+
+.admin-card{
+    background:#fff;
+    border-radius:var(--radius);
+    box-shadow:var(--shadow-sm);
+    padding:25px;
+}
+
+/*======== Tarjeta de un color dentro del formulario ========*/
+
+.admin-color-card{
+    background:var(--light);
+    border:1px solid var(--gray-light);
+    border-radius:14px;
+    padding:20px;
+    margin-bottom:18px;
+}
+
+.admin-fotos-grid{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-bottom:12px;
+}
+
+.admin-foto-miniatura{
+    position:relative;
+    width:80px;
+    height:80px;
+    border-radius:10px;
+    overflow:hidden;
+    border:1px solid var(--gray-light);
+}
+
+.admin-foto-miniatura img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.admin-foto-miniatura.subiendo{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:#eee;
+}
+
+.admin-foto-quitar{
+    position:absolute;
+    top:3px;
+    right:3px;
+    width:22px;
+    height:22px;
+    border:none;
+    border-radius:50%;
+    background:rgba(0,0,0,.65);
+    color:#fff;
+    font-size:.75rem;
+    line-height:1;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+/*======== Fila de talla + stock ========*/
+
+.admin-fila-talla{
+    display:flex;
+    gap:10px;
+    align-items:center;
+    margin-bottom:8px;
+}
+
+.admin-fila-talla input[type="text"]{
+    max-width:100px;
+}
+
+.admin-fila-talla input[type="number"]{
+    max-width:110px;
+}
+
+/*==================================================
+    IMPRESIÓN (super.html -> Actividad / Pedidos)
+    Al imprimir o "Guardar como PDF" solo debe salir la
+    tabla de la pestaña activa, sin barra superior, botones
+    ni pestañas -- eso ya lo resuelve Bootstrap (la pestaña
+    inactiva ya tiene display:none), aquí solo se ocultan los
+    controles que no tienen sentido en papel.
+===================================================*/
+
+/* Le pide al navegador que abra el diálogo de imprimir ya configurado en
+horizontal y tamaño carta -- las tablas suelen ser más anchas que altas,
+así que se ven mejor así. El navegador lo deja como sugerencia inicial,
+pero la persona lo puede cambiar igual si quiere. */
+@page{
+    size:letter landscape;
+}
+
+@media print{
+
+    .admin-topbar,
+    .nav-tabs,
+    .no-imprimir{
+        display:none !important;
+    }
+
+    body{
+        background:#fff;
+    }
+
+    .admin-tabla,
+    .admin-card{
+        box-shadow:none;
+    }
+
+    .encabezado-impresion{
+        display:flex !important;
+        align-items:center;
+        gap:10px;
+        margin-bottom:20px;
+        padding-bottom:14px;
+        border-bottom:2px solid var(--primary);
+    }
+
+    .encabezado-impresion img{
+        width:30px;
+        height:30px;
+        object-fit:contain;
+        display:block;
+    }
+
+    .encabezado-impresion strong{
+        font-size:1.3rem;
+    }
+
+}
+
+/* Fuera de @media print, este encabezado no debe verse nunca -- la
+información del logo/nombre ya está en la barra superior normal. */
+.encabezado-impresion{
+    display:none;
+}
+
+/*==================================================
+    ESTADO DEL PEDIDO (super.html -> pestaña Pedidos)
+===================================================*/
+
+.selector-estado-pedido{
+    font-size:.85rem;
+    font-weight:600;
+    border-width:2px;
+}
+
+.selector-estado-pedido.estado-pendiente{
+    border-color:#9ca3af;
+    color:#6b7280;
+}
+
+.selector-estado-pedido.estado-confirmado{
+    border-color:#3b82f6;
+    color:#1d4ed8;
+}
+
+.selector-estado-pedido.estado-enviado{
+    border-color:#f59e0b;
+    color:#b45309;
+}
+
+.selector-estado-pedido.estado-entregado{
+    border-color:#22c55e;
+    color:#15803d;
+}
+
+.selector-estado-pedido.estado-cancelado{
+    border-color:#ef4444;
+    color:#b91c1c;
+}
+
+/*==================================================
+    BARRA SUPERIOR EN MÓVIL (admin.html / super.html)
+    Con varios botones (Actividad/Pedidos, Panel, Ver
+    tienda, Cerrar sesión) no caben en una sola fila en
+    pantallas chicas -- aquí se acomodan en 2 filas (logo
+    arriba, botones abajo) y los botones se envuelven a
+    varias líneas en vez de desbordarse fuera de la pantalla.
+===================================================*/
+@media (max-width:767px){
+
+    .admin-topbar{
+        flex-direction:column;
+        align-items:flex-start;
+        gap:12px;
+        padding:14px 16px;
+    }
+
+    .admin-topbar > div{
+        width:100%;
+    }
+
+    .admin-topbar > div:last-child{
+        flex-wrap:wrap;
+        row-gap:8px !important;
+    }
+
+    .admin-topbar .btn{
+        font-size:.78rem;
+        padding:6px 10px;
+        white-space:nowrap;
+    }
+
+}

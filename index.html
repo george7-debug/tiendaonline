@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="icon" type="image/png" href="assets/img/logos/shopping-bag.png">
+    <link rel="manifest" href="/manifest.json">
+    <link rel="apple-touch-icon" href="/assets/img/logos/icono-192.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <meta name="apple-mobile-web-app-title" content="Jasyam HN">
+    <meta name="theme-color" content="#111111">
+        <!-- Bootstrap -->
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+        <!-- Bootstrap Icons -->
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+        <!-- Google Fonts -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+        <!-- AOS -->
+        <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+        <!-- Swiper -->
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+        <!-- CSS -->
+        <link rel="stylesheet" href="assets/css/variables.css">
+        <link rel="stylesheet" href="assets/css/style.css">
+        <link rel="stylesheet" href="assets/css/components.css">
+        <link rel="stylesheet" href="assets/css/animations.css">
+        <link rel="stylesheet" href="assets/css/responsive.css">
+        <title>
+            Jasyam HN
+        </title>
+    <meta name="description" content="Ropa y accesorios para hombres y mujeres. Calidad premium, estilo único y envíos a toda Honduras.">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Jasyam HN">
+    <meta property="og:title" content="Jasyam HN — Moda hondureña con actitud">
+    <meta property="og:description" content="Ropa y accesorios para hombres y mujeres. Calidad premium, estilo único y envíos a toda Honduras.">
+    <meta property="og:image" content="https://jasyamhn.vercel.app/assets/img/banners/banner1.jpg">
+    <meta property="og:url" content="https://jasyamhn.vercel.app/">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Jasyam HN — Moda hondureña con actitud">
+    <meta name="twitter:description" content="Ropa y accesorios para hombres y mujeres. Calidad premium, estilo único y envíos a toda Honduras.">
+    <meta name="twitter:image" content="https://jasyamhn.vercel.app/assets/img/banners/banner1.jpg">
+
+        <script>
+        window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+    </script>
+    <script defer src="/_vercel/insights/script.js"></script>
+</head>
+    <body>
+        <header>
+            <!--==================== NAVBAR ====================-->            
+            <nav class="navbar navbar-expand-lg fixed-top navbar-light bg-white shadow-sm">
+                <div class="container">
+                    <a class="navbar-brand fw-bold fs-3" href="index.html">
+                         <img src="assets/img/logos/shopping-bag.png" alt="Jasyam HN" width="45" height="45">
+                        Jasyam HN
+                    </a>
+                    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+                    <div class="collapse navbar-collapse" id="menu">
+                        <ul class="navbar-nav ms-auto align-items-lg-center">
+                            <li class="nav-item">
+                                <a class="nav-link" href="catalogo.html">
+                                    Catálogo
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="catalogo.html?categoria=Hombre">
+                                    Hombre
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="catalogo.html?categoria=Mujer">
+                                    Mujer
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="catalogo.html?categoria=Accesorios">
+                                    Accesorios
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="nosotros.html">
+                                    Nosotros
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="contacto.html">
+                                    Contacto
+                                </a>
+                            </li>
+                        </ul>
+                        <form class="d-flex ms-lg-4" id="formBusquedaNav">
+                            <input class="form-control buscador" id="inputBusquedaNav" placeholder="Buscar...">
+                        </form>
+                        <div class="iconos-navbar">
+                            <a href="favorito.html" title="Favoritos">
+                                <i class="bi bi-heart">
+                                </i>
+                                <span id="contadorFavoritos">
+                                    0
+                                </span>
+                            </a>
+                            <a href="carrito.html">
+                                <i class="bi bi-bag">
+                                </i>
+                                <span id="contadorCarrito">
+                                    0
+                                </span>
+                            </a>
+                            <a href="login.html" id="iconoCuenta" title="Iniciar sesión">
+                                <i class="bi bi-person">
+                                </i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+            <!--==================== HERO ====================-->
+            <section class="hero">
+                <div class="swiper heroSwiper">
+                    <div class="swiper-wrapper">
+                        <!-- Slide 1 -->
+                        <div class="swiper-slide">
+                            <img src="assets/img/banners/banner1.jpg" alt="Banner" loading="eager">
+                            <div class="hero-overlay">
+                            </div>
+                            <div class="container">
+                                <div class="hero-content" data-aos="fade-right">
+                                    <span class="hero-subtitle">
+                                        NUEVA COLECCIÓN 2026
+                                    </span>
+                                    <h1>
+                                        Elegancia que
+                                        <br>
+                                        habla por ti.
+                                    </h1>
+                                    <p>
+                                        Descubre prendas modernas para hombres y mujeres.
+                                        Calidad premium, estilo único y envíos a toda Honduras.
+                                    </p>
+                                    <div class="hero-buttons">
+                                        <a href="catalogo.html" class="btn btn-dark">
+                                            Comprar Ahora
+                                        </a>
+                                        <a href="catalogo.html" class="btn btn-outline-light">
+                                            Ver Catálogo
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Slide 2 -->
+                        <div class="swiper-slide">
+                            <img src="assets/img/banners/banner2.jpg" alt="Banner" loading="lazy">
+                            <div class="hero-overlay">
+                            </div>
+                            <div class="container">
+                                <div class="hero-content">
+                                    <span class="hero-subtitle">
+                                        HASTA 50% OFF
+                                    </span>
+                                    <h1>
+                                        Renueva
+                                        <br>
+                                        tu estilo
+                                    </h1>
+                                    <p>
+                                        Aprovecha nuestras promociones por tiempo limitado.
+                                    </p>
+                                    <div class="hero-buttons">
+                                        <a href="catalogo.html" class="btn btn-light">
+                                            Ver Ofertas
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Slide 3 -->
+                        <div class="swiper-slide">
+                            <img src="assets/img/banners/banner3.jpg"
+                                alt="Nueva Colección"
+                                loading="lazy">
+                            <div class="hero-overlay"></div>
+                            <div class="container">
+                                <div class="hero-content" data-aos="fade-up">
+                                    <span class="hero-subtitle">
+                                        ENVÍOS A TODO HONDURAS
+                                    </span>
+                                    <h1>
+                                        Compra fácil,
+                                        <br>
+                                        recibe rápido.
+                                    </h1>
+                                    <p>Compra desde cualquier parte del país y recibe tus productos con seguridad.</p>
+                                    <div class="hero-buttons">
+                                        <a href="catalogo.html" class="btn btn-dark">
+                                            Comprar
+                                        </a>
+                                        <a href="contacto.html" class="btn btn-outline-light">
+                                            Contáctanos
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                         <!-- Slide 4 -->
+                        <div class="swiper-slide">
+                            <img src="assets/img/banners/banner4.jpg" alt="Banner" loading="lazy">
+                            <div class="hero-overlay">
+                            </div>
+                            <div class="container">
+                                <div class="hero-content">
+                                    <span class="hero-subtitle">
+                                        AQUÍ ES EL LUGAR
+                                    </span>
+                                    <h1>
+                                        ¡Muestra
+                                        <br>
+                                        tu brillo!
+                                    </h1>
+                                    <p>
+                                        Aprovecha nuestras promociones por tiempo limitado.
+                                    </p>
+                                    <div class="hero-buttons">
+                                        <a href="catalogo.html" class="btn btn-light">
+                                            Ver Ofertas
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="swiper-pagination">
+                    </div>
+                    <div class="swiper-button-next">
+                    </div>
+                    <div class="swiper-button-prev">
+                    </div>
+                </div>
+            </section>
+            <!--==================== BENEFICIOS ====================-->
+            <section class="benefits">
+                <div class="container">
+                    <div class="row text-center">
+                        <div class="col-lg-3 col-md-6 mb-4">
+                            <div class="benefit-card" data-aos="fade-up">
+                                <i class="bi bi-truck">
+                                </i>
+                                <h5>
+                                    Envíos a Todo Honduras
+                                </h5>
+                                <p>
+                                    Recibe tus productos de forma rápida y segura.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-6 mb-4">
+                            <div class="benefit-card" data-aos="fade-up" data-aos-delay="150">
+                                <i class="bi bi-shield-lock">
+                                </i>
+                                <h5>
+                                    Compra Segura
+                                </h5>
+                                <p>
+                                    Protegemos cada una de tus compras.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-6 mb-4">
+                            <div class="benefit-card" data-aos="fade-up" data-aos-delay="300">
+                                <i class="bi bi-credit-card">
+                                </i>
+                                <h5>
+                                    Múltiples Pagos
+                                </h5>
+                                <p>
+                                    Transferencia, efectivo y tarjetas.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-6 mb-4">
+                            <div class="benefit-card" data-aos="fade-up" data-aos-delay="450">
+                                <i class="bi bi-patch-check">
+                                </i>
+                                <h5>
+                                    Calidad Garantizada
+                                </h5>
+                                <p>
+                                    Productos seleccionados cuidadosamente.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!--==================== CATEGORÍAS ====================-->
+            <section class="categories py-5">
+                <div class="container">
+                    <div class="section-title text-center mb-5" data-aos="fade-up">
+                        <h2>
+                            Categorías
+                        </h2>
+                        <p>
+                            Encuentra el estilo perfecto para cada ocasión.
+                        </p>
+                    </div>
+                    <div class="row g-4">
+                        <div class="col-lg-3 col-md-6">
+                            <div class="category-card">
+                                <img src="assets/img/categorias/hombre.jpg" alt="Hombre">
+                                <div class="overlay">
+                                    <h4>
+                                        Hombre
+                                    </h4>
+                                    <a href="catalogo.html?categoria=Hombre" class="btn btn-light">
+                                        Explorar
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-6">
+                            <div class="category-card">
+                                <img src="assets/img/categorias/mujer.jpg" alt="Mujer">
+                                <div class="overlay">
+                                    <h4>
+                                        Mujer
+                                    </h4>
+                                    <a href="catalogo.html?categoria=Mujer" class="btn btn-light">
+                                        Explorar
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-6">
+                            <div class="category-card">
+                                <img src="assets/img/categorias/calzado.jpg" alt="Calzado">
+                                <div class="overlay">
+                                    <h4>
+                                        Calzado
+                                    </h4>
+                                    <a href="catalogo.html?categoria=Calzado" class="btn btn-light">
+                                        Explorar
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-6">
+                            <div class="category-card">
+                                <img src="assets/img/categorias/accesorios.jpg" alt="Accesorios">
+                                <div class="overlay">
+                                    <h4>
+                                        Accesorios
+                                    </h4>
+                                    <a href="catalogo.html?categoria=Accesorios" class="btn btn-light">
+                                        Explorar
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!--==================== PRODUCTOS DESTACADOS ====================-->
+            <section class="featured py-5">
+                <div class="container">
+                    <div class="section-title text-center mb-5">
+                        <h2>
+                            Productos Destacados
+                        </h2>
+                        <p>
+                            Las prendas favoritas de nuestros clientes.
+                        </p>
+                    </div>
+                    <!--==================== CONTENEDOR ====================-->
+                    <div class="row g-4" id="contenedorProductos">
+                    </div>
+                </div>
+            </section>
+            <!--==================== BANNER PROMOCIONAL ====================-->
+            <section class="promo-banner">
+                <div class="container">
+                    <div class="row align-items-center">
+                        <div class="col-lg-6" data-aos="fade-right">
+                            <span class="promo-subtitle">
+                                COLECCIÓN 2026
+                            </span>
+                            <h2>
+                                Hasta un
+                                <span>
+                                    50% OFF
+                                </span>
+                            </h2>
+                            <p>
+                                Descubre nuestras promociones exclusivas por tiempo limitado.
+                                Aprovecha descuentos increíbles en ropa y accesorios.
+                            </p>
+                            <a href="catalogo.html" class="btn btn-dark btn-lg">
+                                Comprar Ahora
+                            </a>
+                        </div>
+                        <div class="col-lg-6 text-center" data-aos="fade-left">
+                            <img src="assets/img/banners/Ofertas.jpg"
+                     alt="Colección 2026" class="img-fluid rounded-4 shadow" loading="lazy">
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!--==================== CONTADORES ====================-->
+            <section class="counter-section">
+                <div class="container">
+                    <div class="row text-center">
+                        <div class="col-md-3">
+                            <div class="counter-box">
+                                <h2>
+                                    500+
+                                </h2>
+                                <p>
+                                    Productos
+                                </p>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="counter-box">
+                                <h2>
+                                    1500+
+                                </h2>
+                                <p>
+                                    Clientes
+                                </p>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="counter-box">
+                                <h2>
+                                    25+
+                                </h2>
+                                <p>
+                                    Marcas
+                                </p>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="counter-box">
+                                <h2>
+                                    100%
+                                </h2>
+                                <p>
+                                    Calidad
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!--==================== MÁS VENDIDOS ====================-->
+            <section class="featured py-5">
+                <div class="container">
+                    <div class="section-title text-center mb-5">
+                        <h2>
+                            Más Vendidos
+                        </h2>
+                        <p>
+                            Los favoritos de nuestros clientes.
+                        </p>
+                    </div>
+                    <div class="row g-4" id="masVendidos">
+                    </div>
+                </div>
+            </section>
+            <!--==================== NUEVOS PRODUCTOS ====================-->
+            <section class="featured py-5 bg-light">
+                <div class="container">
+                    <div class="section-title text-center mb-5">
+                        <h2>
+                            Nuevos Productos
+                        </h2>
+                        <p>
+                            Lo último que acaba de llegar a nuestra tienda.
+                        </p>
+                    </div>
+                    <div class="row g-4" id="nuevosProductos">
+                    </div>
+                </div>
+            </section>
+            <!--==================== TESTIMONIOS ====================-->
+            <section class="testimonios">
+                <div class="container">
+                    <div class="section-title text-center mb-5">
+                        <h2>
+                            Lo que dicen nuestros clientes
+                        </h2>
+                        <p>
+                            La satisfacción de nuestros clientes es nuestra prioridad.
+                        </p>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-4 mb-4">
+                            <div class="testimonio-card">
+                                <div class="avatar-cliente">ML</div>
+                                <h5>
+                                    María López
+                                </h5>
+                                <div class="estrellas">
+                                    ★★★★★
+                                </div>
+                                <p>
+                                    Excelente calidad. El pedido llegó rápido y la ropa es aún mejor de lo que esperaba.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 mb-4">
+                            <div class="testimonio-card">
+                                <div class="avatar-cliente">CH</div>
+                                <h5>
+                                    Carlos Hernández
+                                </h5>
+                                <div class="estrellas">
+                                    ★★★★★
+                                </div>
+                                <p>
+                                    Muy buena atención al cliente. Sin duda volveré a comprar.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 mb-4">
+                            <div class="testimonio-card">
+                                <div class="avatar-cliente">AM</div>
+                                <h5>
+                                    Ana Martínez
+                                </h5>
+                                <div class="estrellas">
+                                    ★★★★★
+                                </div>
+                                <p>
+                                    Me encantó la presentación y la calidad de los productos.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section class="newsletter">
+                <div class="container">
+                    <div class="row justify-content-center">
+                        <div class="col-lg-8">
+                            <div class="newsletter-box">
+                                <h2>
+                                    Recibe nuestras promociones
+                                </h2>
+                                <p>
+                                    Suscríbete y conoce primero nuestras ofertas.
+                                </p>
+                                <form id="formNewsletter">
+                                    <div class="input-group">
+                                        <input
+                                            type="email"
+                                            class="form-control"
+                                            id="emailNewsletter"
+                                            placeholder="Correo electrónico"
+                                            required>
+                                        <button class="btn btn-dark" type="submit" id="btnNewsletter">
+                                            Suscribirme
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </header>
+        <!--==================== FOOTER ====================-->
+        <footer class="footer">
+            <div class="container">
+                <div class="row gy-5">
+                    <!-- Logo -->
+                    <div class="col-lg-4">
+                        <h3 class="footer-logo">
+                            Jasyam HN
+                        </h3>
+                        <p>
+                            Moda para hombres y mujeres con diseños modernos,
+                            calidad garantizada y envíos a todo Honduras.
+                        </p>
+                        <div class="footer-social">
+                            <a href="https://www.facebook.com/profile.php?id=61592675617241" target="_blank">
+                                <i class="bi bi-facebook">
+                                </i>
+                            </a>
+                            <a href="https://www.instagram.com/" target="_blank">
+                                <i class="bi bi-instagram">
+                                </i>
+                            </a>
+                            <a href="https://www.tiktok.com/es/" target="_blank">
+                                <i class="bi bi-tiktok">
+                                </i>
+                            </a>
+                            <a href="https://wa.me/50489552931" target="_blank">
+                                <i class="bi bi-whatsapp">
+                                </i>
+                            </a>
+                        </div>
+                    </div>
+                    <!-- Enlaces -->
+                    <div class="col-lg-2">
+                        <h5>
+                            Empresa
+                        </h5>
+                        <ul>
+                            <li>
+                                <a href="index.html">
+                                    Inicio
+                                </a>
+                            </li>
+                            <li>
+                                <a href="nosotros.html">
+                                    Nosotros
+                                </a>
+                            </li>
+                            <li>
+                                <a href="catalogo.html">
+                                    Catálogo
+                                </a>
+                            </li>
+                            <li>
+                                <a href="contacto.html">
+                                    Contacto
+                                </a>
+                            </li>
+                            <li>
+                                <a href="politicas.html">
+                                    Políticas
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                    <!-- Categorías -->
+                    <div class="col-lg-3">
+                        <h5>
+                            Categorías
+                        </h5>
+                        <ul>
+                            <li class="foot-item">
+                                <a class="foot-link" href="catalogo.html?categoria=Hombre">
+                                    Hombre
+                                </a>
+                            </li>
+                            <li class="foot-item">
+                                <a class="foot-link" href="catalogo.html?categoria=Mujer">
+                                    Mujer
+                                </a>
+                            </li>
+                            <li class="foot-item">
+                                <a class="foot-link" href="catalogo.html?categoria=Calzado">
+                                    Calzado
+                                </a>
+                            </li>
+                            <li class="foot-item">
+                                <a class="foot-link" href="catalogo.html?categoria=Accesorios">
+                                    Accesorios
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                    <!-- Contacto -->
+                    <div class="col-lg-3">
+                        <h5>
+                            Contacto
+                        </h5>
+                        <p>
+                            <i class="bi bi-geo-alt">
+                            </i>
+                            El Progreso, Yoro, Honduras
+                        </p>
+                        <p>
+                            <i class="bi bi-telephone">
+                            </i>
+                            +504 8955-2931
+                        </p>
+                        <p>
+                            <i class="bi bi-envelope">
+                            </i>
+                            jasyamhn@gmail.com
+                        </p>
+                    </div>
+                </div>
+                <hr>
+                <div class="footer-bottom">
+                    <div class="row text-center">
+                        <div class="col-12 mb-2">
+                            © 2026 Jasyam HN | Todos los derechos reservados.
+                        </div>
+                        <div class="col-12">
+                            <i class="bi bi-credit-card fs-3 me-2"></i>
+                            <i class="bi bi-paypal fs-3 me-2"></i>
+                            <i class="bi bi-bank fs-3"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </footer>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js">
+        </script>
+        <script src="https://unpkg.com/aos@2.3.4/dist/aos.js">
+        </script>
+        <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js">
+        </script>
+        <script>
+            AOS.init({
+            duration:900,
+            once:true
+            });
+        </script>
+        <script src="assets/js/productos-cargar.js">
+        </script>
+        <script src="assets/js/sonidos.js">
+        </script>
+        <script src="assets/js/carrito.js">
+        </script>
+        <script src="assets/js/favoritos.js">
+        </script>
+        <script src="assets/js/app.js">
+        </script>
+        <script src="assets/js/slider.js">
+        </script>
+        <script src="assets/js/buscador.js">
+        </script>
+        <script src="assets/js/layout.js">
+        </script>
+        <script src="assets/js/inactividad.js">
+        </script>
+        <script src="assets/js/sesion-admin.js">
+        </script>
+        <script src="assets/js/newsletter.js">
+        </script>
+    <a href="carrito.html" class="carrito-flotante" id="botonCarritoFlotante" title="Ver carrito">
+        <i class="bi bi-bag-fill"></i>
+        <span id="contadorCarritoFlotante">0</span>
+    </a>
+
+    <!-- Modal de "suscribirse al newsletter": cargando -> éxito/error -->
+    <div class="modal-newsletter" id="modalNewsletter">
+        <div class="modal-newsletter-caja">
+
+            <button type="button" class="modal-newsletter-cerrar" id="btnCerrarModalNewsletter" aria-label="Cerrar">
+                <i class="bi bi-x-lg"></i>
+            </button>
+
+            <div id="modalNewsletterCargando">
+                <div class="spinner-border text-dark"></div>
+                <p class="mt-3 mb-0">Enviando...</p>
+            </div>
+
+            <div id="modalNewsletterExito" style="display:none;">
+                <svg class="check-animado" viewBox="0 0 52 52">
+                    <circle class="check-circulo" cx="26" cy="26" r="24" fill="none"/>
+                    <path class="check-marca" fill="none" d="M14 27l7.5 7.5L38 17"/>
+                </svg>
+                <h5 class="mt-3 mb-1">¡Gracias por suscribirte!</h5>
+                <p class="text-muted mb-0">Pronto vas a recibir nuestras promociones.</p>
+            </div>
+
+            <div id="modalNewsletterError" style="display:none;">
+                <i class="bi bi-exclamation-circle" style="font-size:3rem;color:var(--danger);"></i>
+                <p class="mt-3 mb-0" id="modalNewsletterErrorTexto"></p>
+            </div>
+
+        </div>
+    </div>
+
+    </body>
+</html>
