@@ -4,7 +4,7 @@ const { formatearProducto } = require("../lib/productos");
 // Dominio real de la tienda. Las apps que arman la vista previa
 // (WhatsApp, Facebook...) necesitan una URL absoluta para la foto, no
 // una ruta relativa como "assets/img/...".
-const DOMINIO = "https://jasyamhn.vercel.app";
+const DOMINIO = "https://tiendaonline-pi.vercel.app";
 
 function escaparHTML(texto) {
     return String(texto ?? "")
