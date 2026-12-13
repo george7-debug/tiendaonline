@@ -404,3 +404,17 @@ section{padding:80px 0}
 .carrito-cantidad{gap:0}
 .carrito-cantidad button{width:36px;height:36px;border-radius:0;border:1px solid #111;color:#111;font-size:18px;line-height:1}
 .carrito-cantidad span,.carrito-cantidad input{min-width:40px;text-align:center;font-size:16px;font-weight:600;color:#111}
+
+/*=============== PORTADA: altura fija (corrige hueco y texto cortado) ===============*/
+.hero{height:clamp(520px,88vh,820px);overflow:hidden;position:relative}
+.hero .swiper,.hero .heroSwiper{height:100%!important;border-radius:0!important}
+.hero .swiper-slide,.heroSwiper .swiper-slide{height:100%!important}
+.hero .swiper-slide{display:block}
+.hero .container{inset:auto 0 72px 0}
+.navbar-brand{font-weight:600!important}
+@media (max-width:767px){
+    .hero{height:clamp(500px,80vh,600px)}
+    .hero .container{inset:auto 0 60px 0}
+    .hero-content h1{font-size:42px;line-height:1.02}
+    .heroSwiper .swiper-pagination{bottom:22px!important;text-align:left;padding:0 20px}
+}
