@@ -248,8 +248,17 @@ section{padding:80px 0}
     background:none;border:0;border-bottom:1px solid #fff;color:#fff;padding:0 0 4px;
 }
 .category-card:hover img{transform:scale(1.03)}
-@media (min-width:992px){.categories .row>.col-lg-3{width:50%}.categories .row>.col-lg-3:nth-child(n+3){display:none}}
-@media (max-width:767px){.category-card{height:420px}.categories .row>[class*="col-"]:nth-child(n+3){display:none}}
+@media (min-width:992px){.categories .row>.col-lg-3{width:50%}}
+/* Calzado y Accesorios: fila más pequeña debajo de Mujer y Hombre */
+.categories .row>[class*="col-"]:nth-child(n+3) .category-card{height:380px}
+.categories .row>[class*="col-"]:nth-child(n+3) .overlay h4{font-size:30px}
+@media (max-width:767px){
+    .category-card{height:420px}
+    .categories .row>[class*="col-"]:nth-child(n+3){width:50%}
+    .categories .row>[class*="col-"]:nth-child(n+3) .category-card{height:260px}
+    .categories .row>[class*="col-"]:nth-child(n+3) .overlay{padding:16px}
+    .categories .row>[class*="col-"]:nth-child(n+3) .overlay h4{font-size:24px;margin-bottom:8px}
+}
 
 /*=============== TARJETAS DE PRODUCTO ===============*/
 .producto-card{
