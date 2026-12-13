@@ -1,5 +1,5 @@
 // ======================================================
-// TIENDA ONLINE - PANEL ADMIN
+// JASYAM HN - PANEL ADMIN
 // ======================================================
 // Todo el estado del formulario de colores (fotos, tallas)
 // vive en memoria en "coloresEstado" mientras se edita, y
@@ -621,6 +621,48 @@ function calcularNombreBaseFoto() {
 
 }
 
+// Reduce el tamaño de la foto en el navegador antes de subirla:
+// lado mayor máximo 1400 px y JPEG calidad 80. Si algo falla, o si el
+// resultado pesa más que el original, se sube la foto tal cual.
+async function comprimirImagen(archivo) {
+
+    const original = { blob: archivo, nombre: archivo.name, tipo: archivo.type };
+
+    if (!/^image\/(jpeg|png|webp)$/.test(archivo.type)) return original;
+
+    try {
+
+        const bitmap = await createImageBitmap(archivo);
+        const MAX = 1400;
+        const escala = Math.min(1, MAX / Math.max(bitmap.width, bitmap.height));
+        const ancho = Math.round(bitmap.width * escala);
+        const alto = Math.round(bitmap.height * escala);
+
+        const canvas = document.createElement("canvas");
+        canvas.width = ancho;
+        canvas.height = alto;
+        const ctx = canvas.getContext("2d");
+        ctx.fillStyle = "#ffffff"; // los PNG con fondo transparente quedan sobre blanco
+        ctx.fillRect(0, 0, ancho, alto);
+        ctx.drawImage(bitmap, 0, 0, ancho, alto);
+        if (bitmap.close) bitmap.close();
+
+        const blob = await new Promise((ok) => canvas.toBlob(ok, "image/jpeg", 0.8));
+
+        if (!blob || blob.size >= archivo.size) return original;
+
+        return {
+            blob,
+            nombre: archivo.name.replace(/\.[^.]+$/, "") + ".jpg",
+            tipo: "image/jpeg",
+        };
+
+    } catch (e) {
+        return original;
+    }
+
+}
+
 function subirFotoColor(archivo, indice, grid) {
 
     return new Promise((resolve) => {
@@ -631,6 +673,7 @@ function subirFotoColor(archivo, indice, grid) {
         grid.appendChild(placeholder);
 
         const lector = new FileReader();
+        let preparada = { nombre: archivo.name, tipo: archivo.type };
 
         lector.onload = async () => {
 
@@ -645,9 +688,9 @@ function subirFotoColor(archivo, indice, grid) {
                     method: "POST",
                     headers: { "Content-Type": "application/json" },
                     body: JSON.stringify({
-                        nombreArchivo: archivo.name,
+                        nombreArchivo: preparada.nombre,
                         nombreDeseado,
-                        tipo: archivo.type,
+                        tipo: preparada.tipo,
                         datosBase64: base64,
                     }),
                 });
@@ -674,7 +717,10 @@ function subirFotoColor(archivo, indice, grid) {
             resolve();
         };
 
-        lector.readAsDataURL(archivo);
+        comprimirImagen(archivo).then((prep) => {
+            preparada = prep;
+            lector.readAsDataURL(prep.blob);
+        });
 
     });
 
