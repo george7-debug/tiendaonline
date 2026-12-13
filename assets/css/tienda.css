@@ -418,3 +418,15 @@ section{padding:80px 0}
     .hero-content h1{font-size:42px;line-height:1.02}
     .heroSwiper .swiper-pagination{bottom:22px!important;text-align:left;padding:0 20px}
 }
+
+/*=============== PORTADA: encuadre de las fotos ===============*/
+/* Las fotos son horizontales y la persona queda a la derecha: se encuadra hacia ese lado */
+.heroSwiper .swiper-slide img{object-position:72% center}
+@media (max-width:767px){
+    .hero{height:clamp(420px,62vh,500px)}
+    .hero .container{inset:auto 0 52px 0}
+    .heroSwiper .swiper-slide img{object-position:86% center}
+    .hero-content h1{font-size:36px}
+    .hero-subtitle{font-size:11px;margin-bottom:12px}
+    .hero-buttons .btn{padding:11px 16px;font-size:11px}
+}
