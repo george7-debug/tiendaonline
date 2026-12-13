@@ -388,3 +388,19 @@ section{padding:80px 0}
     .footer .col-lg-4,.footer .col-lg-2,.footer .col-lg-3{width:100%}
     .promo-banner,.promo-banner .col-lg-6{text-align:left}
 }
+
+/*=============== SELECTOR DE CANTIDAD ===============*/
+.selector-cantidad{display:inline-flex;align-items:stretch;border:1px solid #111}
+.selector-cantidad .btn{
+    width:48px;padding:0;border:0!important;background:#fff;color:#111;font-size:20px;
+    letter-spacing:0;line-height:1;display:flex;align-items:center;justify-content:center;
+}
+.selector-cantidad .btn:hover{background:#111;color:#fff}
+.selector-cantidad .form-control{
+    width:64px;border:0!important;border-left:1px solid #111!important;border-right:1px solid #111!important;
+    padding:12px 0;font-size:18px;font-weight:600;color:#111;background:#fff!important;
+    text-align:center;opacity:1;
+}
+.carrito-cantidad{gap:0}
+.carrito-cantidad button{width:36px;height:36px;border-radius:0;border:1px solid #111;color:#111;font-size:18px;line-height:1}
+.carrito-cantidad span,.carrito-cantidad input{min-width:40px;text-align:center;font-size:16px;font-weight:600;color:#111}

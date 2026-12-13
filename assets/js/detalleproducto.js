@@ -1,5 +1,5 @@
 //============================================
-// TIENDA ONLINE - DETALLE DE PRODUCTO
+// JASYAM HN - DETALLE DE PRODUCTO
 //============================================
 
 const parametros = new URLSearchParams(window.location.search);
@@ -127,7 +127,7 @@ function renderizarProducto() {
 
         <h5>Cantidad</h5>
 
-        <div class="d-flex align-items-center gap-2 mb-4" style="max-width:150px;">
+        <div class="selector-cantidad mb-4">
             <button class="btn btn-outline-dark" id="restarCantidad">-</button>
             <input type="text" class="form-control text-center" id="inputCantidad" value="1" readonly>
             <button class="btn btn-outline-dark" id="sumarCantidad">+</button>
